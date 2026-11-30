@@ -18,6 +18,8 @@ private class StoreAPI {
             Store.PADDLE,
             Store.TEST_STORE,
             Store.GALAXY,
+            Store.ROKU,
+            Store.PAYPAL,
             -> {
             }
         }.exhaustive

@@ -15,6 +15,7 @@ import com.revenuecat.purchases.kn.core.RCIntro
 import com.revenuecat.purchases.kn.core.RCMacAppStore
 import com.revenuecat.purchases.kn.core.RCNormal
 import com.revenuecat.purchases.kn.core.RCPaddle
+import com.revenuecat.purchases.kn.core.RCPayPal
 import com.revenuecat.purchases.kn.core.RCPlayStore
 import com.revenuecat.purchases.kn.core.RCPrepaid
 import com.revenuecat.purchases.kn.core.RCPromotional
@@ -22,6 +23,7 @@ import com.revenuecat.purchases.kn.core.RCPurchaseOwnershipTypeAssigned
 import com.revenuecat.purchases.kn.core.RCPurchaseOwnershipTypeFamilyShared
 import com.revenuecat.purchases.kn.core.RCPurchaseOwnershipTypePurchased
 import com.revenuecat.purchases.kn.core.RCPurchaseOwnershipTypeUnknown
+import com.revenuecat.purchases.kn.core.RCRoku
 import com.revenuecat.purchases.kn.core.RCStripe
 import com.revenuecat.purchases.kn.core.RCTestStore
 import com.revenuecat.purchases.kn.core.RCTrial
@@ -64,6 +66,8 @@ internal fun IosStore.toStore(): Store =
         RCPaddle -> Store.PADDLE
         RCTestStore -> Store.TEST_STORE
         RCGalaxy -> Store.GALAXY
+        RCRoku -> Store.ROKU
+        RCPayPal -> Store.PAYPAL
         else -> error("Unknown IosStore: $this")
     }
 

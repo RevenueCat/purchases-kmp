@@ -625,9 +625,11 @@ public final class com/revenuecat/purchases/kmp/models/Store : java/lang/Enum {
 	public static final field GALAXY Lcom/revenuecat/purchases/kmp/models/Store;
 	public static final field MAC_APP_STORE Lcom/revenuecat/purchases/kmp/models/Store;
 	public static final field PADDLE Lcom/revenuecat/purchases/kmp/models/Store;
+	public static final field PAYPAL Lcom/revenuecat/purchases/kmp/models/Store;
 	public static final field PLAY_STORE Lcom/revenuecat/purchases/kmp/models/Store;
 	public static final field PROMOTIONAL Lcom/revenuecat/purchases/kmp/models/Store;
 	public static final field RC_BILLING Lcom/revenuecat/purchases/kmp/models/Store;
+	public static final field ROKU Lcom/revenuecat/purchases/kmp/models/Store;
 	public static final field STRIPE Lcom/revenuecat/purchases/kmp/models/Store;
 	public static final field TEST_STORE Lcom/revenuecat/purchases/kmp/models/Store;
 	public static final field UNKNOWN_STORE Lcom/revenuecat/purchases/kmp/models/Store;

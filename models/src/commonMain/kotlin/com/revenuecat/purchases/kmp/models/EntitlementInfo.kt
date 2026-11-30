@@ -204,6 +204,16 @@ public enum class Store {
      * For entitlements granted via the Galaxy store.
      */
     GALAXY,
+
+    /**
+     * For entitlements granted via Roku.
+     */
+    ROKU,
+
+    /**
+     * For entitlements granted via PayPal.
+     */
+    PAYPAL,
 }
 
 /**

@@ -17,6 +17,8 @@ public fun AndroidStore.toStore(): Store =
         AndroidStore.PADDLE -> Store.PADDLE
         AndroidStore.TEST_STORE -> Store.TEST_STORE
         AndroidStore.GALAXY -> Store.GALAXY
+        AndroidStore.ROKU -> Store.ROKU
+        AndroidStore.PAYPAL -> Store.PAYPAL
     }
 
 public fun Store.toAndroidStore(): AndroidStore =
@@ -33,4 +35,6 @@ public fun Store.toAndroidStore(): AndroidStore =
         Store.PADDLE -> AndroidStore.PADDLE
         Store.TEST_STORE -> AndroidStore.TEST_STORE
         Store.GALAXY -> AndroidStore.GALAXY
+        Store.ROKU -> AndroidStore.ROKU
+        Store.PAYPAL -> AndroidStore.PAYPAL
     }
