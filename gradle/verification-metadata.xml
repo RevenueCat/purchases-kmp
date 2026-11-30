@@ -6,13 +6,13 @@
       <keyring-format>armored</keyring-format>
       <key-servers enabled="false"/>
       <trusted-artifacts>
+         <trust group="com.android.tools.build" name="bundletool" reason="Unsigned on Google Maven; repository-pinned via exclusiveContent"/>
+         <trust group="com.android.tools.build" name="transform-api" reason="Unsigned on Google Maven; repository-pinned via exclusiveContent"/>
+         <trust group="com.android.tools.build.jetifier" reason="Unsigned on Google Maven; repository-pinned via exclusiveContent"/>
          <trust group="com.google.testing.platform" reason="Unsigned on Google Maven; repository-pinned via exclusiveContent"/>
          <trust file=".*-(javadoc|sources)[.]jar" regex="true" reason="IDE sources and javadocs do not execute in builds"/>
          <trust file=".*[.]gradle[.]plugin-.*[.]pom" regex="true" reason="Synthetic Gradle Plugin Portal marker POMs are unsigned"/>
          <trust group="^androidx[.].*" regex="true" reason="Unsigned legacy AndroidX transitives on Google Maven; repository-pinned via exclusiveContent"/>
-         <trust group="com.android.tools.build" name="bundletool" reason="Unsigned on Google Maven; repository-pinned via exclusiveContent"/>
-         <trust group="com.android.tools.build" name="transform-api" reason="Unsigned on Google Maven; repository-pinned via exclusiveContent"/>
-         <trust group="com.android.tools.build.jetifier" reason="Unsigned on Google Maven; repository-pinned via exclusiveContent"/>
          <trust group="^com[.]google[.]android[.].*" regex="true" reason="Unsigned on Google Maven; repository-pinned via exclusiveContent"/>
          <trust group="^com[.]google[.]firebase($|([.].*))" regex="true" reason="Unsigned on Google Maven; repository-pinned via exclusiveContent"/>
       </trusted-artifacts>
@@ -56,6 +56,7 @@
          <trusted-key id="31BAE2E51D95E0F8AD9B7BCC40A3C4432BD7308C" group="com.googlecode.juniversalchardet"/>
          <trusted-key id="32118CF76C9EC5D918E54967CA80D1F0EB6CA4BA" group="org.codehaus.mojo"/>
          <trusted-key id="33FD4BFD33554634053D73C0C2148900BCD3C2AF" group="org.jetbrains"/>
+         <trusted-key id="34441E504A937F43EB0DAEF96A65176A0FB1CD0B" group="org.codehaus.groovy" name="groovy" version="3.0.22"/>
          <trusted-key id="3F05DDA9F317301E927136D417A27CE7A60FF5F0" group="io.opentelemetry"/>
          <trusted-key id="41CD49B4EF5876F9E9F691DABAC30622339994C4" group="org.jspecify"/>
          <trusted-key id="47504B76CF89C15C0512D9AFE16AB52D79FD224F" group="com.google.api.grpc"/>
@@ -196,6 +197,11 @@
       <component group="org.apache" name="apache" version="13">
          <artifact name="apache-13.pom">
             <pgp value="F254B35617DC255D9344BCFA873A8E86B4372146"/>
+         </artifact>
+      </component>
+      <component group="org.apache" name="apache" version="15">
+         <artifact name="apache-15.pom">
+            <pgp value="6BDACA2C0493CCA133B372D09C4F7E9D98B1CC53"/>
          </artifact>
       </component>
       <component group="org.apache" name="apache" version="17">
