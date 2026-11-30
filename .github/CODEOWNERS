@@ -39,3 +39,9 @@
 # Public API surface: changes here should stay visible to the whole SDK team
 /**/api/*.api @RevenueCat/sdk
 /apiTester/ @RevenueCat/sdk
+
+# Dependency and build trust policy
+/build-settings/** @RevenueCat/sdk @RevenueCat/security
+/gradle/verification-* @RevenueCat/sdk @RevenueCat/security
+/gradle/wrapper/** @RevenueCat/sdk @RevenueCat/security
+/.github/workflows/validate-gradle-wrapper.yml @RevenueCat/sdk @RevenueCat/security

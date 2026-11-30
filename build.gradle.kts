@@ -187,3 +187,45 @@ private fun TaskContainer.registerDetektTask(
 
 private fun CharSequence.capitalized(): String =
     toString().replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
+
+/**
+ * Best-effort bootstrap for external dependency verification metadata.
+ *
+ * This cannot discover detached, IDE, host-specific, or publication-only configurations. After
+ * running it, also run the real task that reported a verification failure.
+ */
+tasks.register("resolveAllDependencies") {
+    group = "verification"
+    description = "Resolves external dependencies across subprojects to bootstrap verification metadata."
+    notCompatibleWithConfigurationCache("Resolves all project configurations across allprojects at execution time.")
+    doLast {
+        val excludedConfigurations = setOf(
+            "androidApis",
+            "androidJdkImage",
+            "kotlinNativeBundleConfiguration",
+        )
+        val skippedConfigurations = mutableListOf<String>()
+
+        allprojects.forEach { proj ->
+            proj.configurations
+                .filter { it.isCanBeResolved }
+                .forEach { config ->
+                    if (config.name in excludedConfigurations || config.name.endsWith("CInterop")) {
+                        skippedConfigurations += "${proj.path}:${config.name}"
+                    } else {
+                        val artifacts = config.incoming.artifactView {
+                            componentFilter {
+                                it is org.gradle.api.artifacts.component.ModuleComponentIdentifier
+                            }
+                        }
+                        artifacts.files.files
+                    }
+                }
+        }
+
+        logger.lifecycle(
+            "Skipped ${skippedConfigurations.size} host/toolchain configurations. " +
+                "Run the real failing task after this bootstrap.",
+        )
+    }
+}
