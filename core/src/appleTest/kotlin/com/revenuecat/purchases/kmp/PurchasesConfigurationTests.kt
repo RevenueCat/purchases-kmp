@@ -1,10 +1,12 @@
 package com.revenuecat.purchases.kmp
 
+import com.revenuecat.purchases.kmp.models.DeviceIdentifierCollectionMode
 import com.revenuecat.purchases.kmp.models.EntitlementVerificationMode
 import com.revenuecat.purchases.kmp.models.PurchasesAreCompletedBy
 import com.revenuecat.purchases.kmp.models.StoreKitVersion
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 
 class PurchasesConfigurationTests {
@@ -112,5 +114,21 @@ class PurchasesConfigurationTests {
         val config = PurchasesConfiguration(apiKey = "abc123")
 
         assertEquals(EntitlementVerificationMode.INFORMATIONAL, config.verificationMode)
+    }
+
+    @Test
+    fun `deviceIdentifierCollectionMode is null by default`() {
+        val config = PurchasesConfiguration(apiKey = "abc123")
+
+        assertNull(config.deviceIdentifierCollectionMode)
+    }
+
+    @Test
+    fun `deviceIdentifierCollectionMode can be configured with the fluent builder`() {
+        val config = PurchasesConfiguration.Builder(apiKey = "abc123")
+            .deviceIdentifierCollectionMode(DeviceIdentifierCollectionMode.FUNCTIONAL)
+            .build()
+
+        assertEquals(DeviceIdentifierCollectionMode.FUNCTIONAL, config.deviceIdentifierCollectionMode)
     }
 }

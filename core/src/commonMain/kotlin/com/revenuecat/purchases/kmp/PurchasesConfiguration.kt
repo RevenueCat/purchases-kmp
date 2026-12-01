@@ -3,6 +3,7 @@ package com.revenuecat.purchases.kmp
 import com.revenuecat.purchases.kmp.Purchases.Companion.logHandler
 import com.revenuecat.purchases.kmp.PurchasesConfiguration.Builder
 import com.revenuecat.purchases.kmp.models.DangerousSettings
+import com.revenuecat.purchases.kmp.models.DeviceIdentifierCollectionMode
 import com.revenuecat.purchases.kmp.models.EntitlementVerificationMode
 import com.revenuecat.purchases.kmp.models.PurchasesAreCompletedBy
 import com.revenuecat.purchases.kmp.models.Store
@@ -26,6 +27,7 @@ public class PurchasesConfiguration private constructor(
     public val verificationMode: EntitlementVerificationMode,
     public val pendingTransactionsForPrepaidPlansEnabled: Boolean?,
     public val preferredUILocaleOverride: String?,
+    public val deviceIdentifierCollectionMode: DeviceIdentifierCollectionMode?,
     /**
      * Whether a web purchase button that opens its link in the external browser goes through
      * Apple's external purchase custom link flow. See
@@ -60,6 +62,7 @@ public class PurchasesConfiguration private constructor(
                 "verificationMode=$verificationMode," +
                 "pendingTransactionsForPrepaidPlansEnabled=$pendingTransactionsForPrepaidPlansEnabled, " +
                 "preferredUILocaleOverride=$preferredUILocaleOverride, " +
+                "deviceIdentifierCollectionMode=$deviceIdentifierCollectionMode, " +
                 "useExternalPurchaseCustomLinks=$useExternalPurchaseCustomLinks, " +
                 "enableExternalPurchasesInSimulator=$enableExternalPurchasesInSimulator" +
                 ")"
@@ -134,6 +137,9 @@ public class PurchasesConfiguration private constructor(
 
         @set:JvmSynthetic
         public var preferredUILocaleOverride: String? = null
+
+        @set:JvmSynthetic
+        public var deviceIdentifierCollectionMode: DeviceIdentifierCollectionMode? = null
 
         private var useExternalPurchaseCustomLinks: Boolean = false
 
@@ -263,6 +269,13 @@ public class PurchasesConfiguration private constructor(
             apply { this.preferredUILocaleOverride = preferredUILocaleOverride }
 
         /**
+         * Default is null, which keeps each platform's default of [DeviceIdentifierCollectionMode.AUTOMATIC].
+         */
+        public fun deviceIdentifierCollectionMode(
+            deviceIdentifierCollectionMode: DeviceIdentifierCollectionMode?
+        ): Builder = apply { this.deviceIdentifierCollectionMode = deviceIdentifierCollectionMode }
+
+        /**
          * iOS-only, will be ignored for Android. Whether a web purchase button that opens its link
          * in the external browser goes through Apple's external purchase custom link flow:
          * the customer is shown Apple's disclosure notice, and the purchase is reported to Apple.
@@ -303,6 +316,7 @@ public class PurchasesConfiguration private constructor(
             verificationMode = verificationMode,
             pendingTransactionsForPrepaidPlansEnabled = pendingTransactionsForPrepaidPlansEnabled,
             preferredUILocaleOverride = preferredUILocaleOverride,
+            deviceIdentifierCollectionMode = deviceIdentifierCollectionMode,
             useExternalPurchaseCustomLinks = useExternalPurchaseCustomLinks,
             enableExternalPurchasesInSimulator = enableExternalPurchasesInSimulator,
         )

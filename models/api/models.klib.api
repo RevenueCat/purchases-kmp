@@ -798,6 +798,24 @@ final class com.revenuecat.purchases.kmp.models/DangerousSettings { // com.reven
         final fun <get-autoSyncPurchases>(): kotlin/Boolean // com.revenuecat.purchases.kmp.models/DangerousSettings.autoSyncPurchases.<get-autoSyncPurchases>|<get-autoSyncPurchases>(){}[0]
 }
 
+final class com.revenuecat.purchases.kmp.models/DeviceIdentifierCollectionMode { // com.revenuecat.purchases.kmp.models/DeviceIdentifierCollectionMode|null[0]
+    final val value // com.revenuecat.purchases.kmp.models/DeviceIdentifierCollectionMode.value|{}value[0]
+        final fun <get-value>(): kotlin/String // com.revenuecat.purchases.kmp.models/DeviceIdentifierCollectionMode.value.<get-value>|<get-value>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.revenuecat.purchases.kmp.models/DeviceIdentifierCollectionMode.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.revenuecat.purchases.kmp.models/DeviceIdentifierCollectionMode.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.revenuecat.purchases.kmp.models/DeviceIdentifierCollectionMode.toString|toString(){}[0]
+
+    final object Companion { // com.revenuecat.purchases.kmp.models/DeviceIdentifierCollectionMode.Companion|null[0]
+        final val AUTOMATIC // com.revenuecat.purchases.kmp.models/DeviceIdentifierCollectionMode.Companion.AUTOMATIC|{}AUTOMATIC[0]
+            final fun <get-AUTOMATIC>(): com.revenuecat.purchases.kmp.models/DeviceIdentifierCollectionMode // com.revenuecat.purchases.kmp.models/DeviceIdentifierCollectionMode.Companion.AUTOMATIC.<get-AUTOMATIC>|<get-AUTOMATIC>(){}[0]
+        final val FUNCTIONAL // com.revenuecat.purchases.kmp.models/DeviceIdentifierCollectionMode.Companion.FUNCTIONAL|{}FUNCTIONAL[0]
+            final fun <get-FUNCTIONAL>(): com.revenuecat.purchases.kmp.models/DeviceIdentifierCollectionMode // com.revenuecat.purchases.kmp.models/DeviceIdentifierCollectionMode.Companion.FUNCTIONAL.<get-FUNCTIONAL>|<get-FUNCTIONAL>(){}[0]
+        final val MANUAL_ONLY // com.revenuecat.purchases.kmp.models/DeviceIdentifierCollectionMode.Companion.MANUAL_ONLY|{}MANUAL_ONLY[0]
+            final fun <get-MANUAL_ONLY>(): com.revenuecat.purchases.kmp.models/DeviceIdentifierCollectionMode // com.revenuecat.purchases.kmp.models/DeviceIdentifierCollectionMode.Companion.MANUAL_ONLY.<get-MANUAL_ONLY>|<get-MANUAL_ONLY>(){}[0]
+    }
+}
+
 final class com.revenuecat.purchases.kmp.models/EntitlementInfo { // com.revenuecat.purchases.kmp.models/EntitlementInfo|null[0]
     constructor <init>(kotlin/String, kotlin/Boolean, kotlin/Boolean, com.revenuecat.purchases.kmp.models/PeriodType, kotlin/Long?, kotlin/Long?, kotlin/Long?, com.revenuecat.purchases.kmp.models/Store, kotlin/String, kotlin/String?, kotlin/Boolean, kotlin/Long?, kotlin/Long?, com.revenuecat.purchases.kmp.models/OwnershipType, com.revenuecat.purchases.kmp.models/VerificationResult) // com.revenuecat.purchases.kmp.models/EntitlementInfo.<init>|<init>(kotlin.String;kotlin.Boolean;kotlin.Boolean;com.revenuecat.purchases.kmp.models.PeriodType;kotlin.Long?;kotlin.Long?;kotlin.Long?;com.revenuecat.purchases.kmp.models.Store;kotlin.String;kotlin.String?;kotlin.Boolean;kotlin.Long?;kotlin.Long?;com.revenuecat.purchases.kmp.models.OwnershipType;com.revenuecat.purchases.kmp.models.VerificationResult){}[0]
 

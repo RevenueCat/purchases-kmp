@@ -29,6 +29,7 @@ import com.revenuecat.purchases.kmp.models.AdMediatorName
 import com.revenuecat.purchases.kmp.models.BillingFeature
 import com.revenuecat.purchases.kmp.models.CustomerInfo
 import com.revenuecat.purchases.kmp.models.DangerousSettings
+import com.revenuecat.purchases.kmp.models.DeviceIdentifierCollectionMode
 import com.revenuecat.purchases.kmp.models.EntitlementVerificationMode
 import com.revenuecat.purchases.kmp.models.GoogleReplacementMode
 import com.revenuecat.purchases.kmp.models.IntroEligibilityStatus
@@ -386,12 +387,17 @@ private class PurchasesCommonAPI {
             verificationMode = EntitlementVerificationMode.INFORMATIONAL
             pendingTransactionsForPrepaidPlansEnabled = true
             preferredUILocaleOverride = "de_DE"
+            deviceIdentifierCollectionMode = DeviceIdentifierCollectionMode.AUTOMATIC
         }
+        val deviceIdentifierCollectionMode: DeviceIdentifierCollectionMode? = config.deviceIdentifierCollectionMode
         val useExternalPurchaseCustomLinks: Boolean = config.useExternalPurchaseCustomLinks
         val enableExternalPurchasesInSimulator: Boolean = config.enableExternalPurchasesInSimulator
         val config3: PurchasesConfiguration = PurchasesConfiguration.Builder(apiKey = "")
             .useExternalPurchaseCustomLinks(true)
             .enableExternalPurchasesInSimulator(false)
+            .deviceIdentifierCollectionMode(DeviceIdentifierCollectionMode.FUNCTIONAL)
+            .deviceIdentifierCollectionMode(DeviceIdentifierCollectionMode.MANUAL_ONLY)
+            .deviceIdentifierCollectionMode(null)
             .build()
 
         val config2: PurchasesConfiguration = PurchasesConfiguration(apiKey = "") {

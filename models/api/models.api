@@ -198,6 +198,20 @@ public final class com/revenuecat/purchases/kmp/models/DangerousSettings {
 	public final fun getAutoSyncPurchases ()Z
 }
 
+public final class com/revenuecat/purchases/kmp/models/DeviceIdentifierCollectionMode {
+	public static final field Companion Lcom/revenuecat/purchases/kmp/models/DeviceIdentifierCollectionMode$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/revenuecat/purchases/kmp/models/DeviceIdentifierCollectionMode$Companion {
+	public final fun getAUTOMATIC ()Lcom/revenuecat/purchases/kmp/models/DeviceIdentifierCollectionMode;
+	public final fun getFUNCTIONAL ()Lcom/revenuecat/purchases/kmp/models/DeviceIdentifierCollectionMode;
+	public final fun getMANUAL_ONLY ()Lcom/revenuecat/purchases/kmp/models/DeviceIdentifierCollectionMode;
+}
+
 public final class com/revenuecat/purchases/kmp/models/DiscountPaymentMode : java/lang/Enum {
 	public static final field FREE_TRIAL Lcom/revenuecat/purchases/kmp/models/DiscountPaymentMode;
 	public static final field PAY_AS_YOU_GO Lcom/revenuecat/purchases/kmp/models/DiscountPaymentMode;

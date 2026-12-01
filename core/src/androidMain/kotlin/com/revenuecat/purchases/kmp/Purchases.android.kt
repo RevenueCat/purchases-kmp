@@ -15,6 +15,7 @@ import com.revenuecat.purchases.kmp.di.requireActivity
 import com.revenuecat.purchases.kmp.di.requireApplication
 import com.revenuecat.purchases.kmp.mappings.toAndroidBillingFeature
 import com.revenuecat.purchases.kmp.mappings.toAndroidCacheFetchPolicy
+import com.revenuecat.purchases.kmp.mappings.toAndroidDeviceIdentifierCollectionMode
 import com.revenuecat.purchases.kmp.mappings.toAndroidEntitlementVerificationMode
 import com.revenuecat.purchases.kmp.mappings.toAndroidGoogleReplacementMode
 import com.revenuecat.purchases.kmp.mappings.toAndroidOffering
@@ -138,6 +139,11 @@ public actual class Purchases private constructor(private val androidPurchases: 
                             pendingTransactionsForPrepaidPlansEnabled ?: false
                         )
                         .preferredUILocaleOverride(preferredUILocaleOverride)
+                        .apply {
+                            configuration.deviceIdentifierCollectionMode?.let {
+                                deviceIdentifierCollectionMode(it.toAndroidDeviceIdentifierCollectionMode())
+                            }
+                        }
                         .build()
                 )
             }
