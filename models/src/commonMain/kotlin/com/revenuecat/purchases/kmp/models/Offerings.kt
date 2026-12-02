@@ -39,14 +39,14 @@ public class Offerings(
     )
 
     /**
-     * Retrieves an specific offering by its identifier. It's equivalent to
+     * Retrieves a specific offering by its identifier. It's equivalent to
      * calling [getOffering(identifier)]
      * @param identifier Offering identifier
      */
     public operator fun get(identifier: String): Offering? = all[identifier]
 
     /**
-     * Retrieves an specific offering by its identifier.
+     * Retrieves a specific offering by its identifier.
      * @param identifier Offering identifier
      */
     public fun getOffering(identifier: String): Offering? = all[identifier]
