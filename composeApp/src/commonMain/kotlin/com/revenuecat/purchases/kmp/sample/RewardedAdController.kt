@@ -25,6 +25,6 @@ expect class RewardedAdController() {
 @Composable
 expect fun rememberAdPresentingHost(): Any?
 
-// Google's official test rewarded-ad unit for each platform. Always fills with a test ad and is
-// safe to commit.
+// Set admob.rewardedAdUnitId.google or admob.rewardedAdUnitId.apple in local.properties.
+// Defaults to Google's official test rewarded-ad unit for each platform.
 expect val rewardedAdUnitId: String

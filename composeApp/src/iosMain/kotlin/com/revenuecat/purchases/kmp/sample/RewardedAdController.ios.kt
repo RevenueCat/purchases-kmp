@@ -5,7 +5,7 @@ import com.revenuecat.purchases.kmp.sample.ads.gma.GADFullScreenContentDelegateP
 import com.revenuecat.purchases.kmp.sample.ads.gma.GADFullScreenPresentingAdProtocol
 import com.revenuecat.purchases.kmp.sample.ads.gma.GADMobileAds
 import com.revenuecat.purchases.kmp.sample.ads.gma.GADRequest
-import com.revenuecat.purchases.kmp.sample.ads.gma.GADRewardedInterstitialAd
+import com.revenuecat.purchases.kmp.sample.ads.gma.GADRewardedAd
 import com.revenuecat.purchases.kmp.sample.ads.gma.GADServerSideVerificationOptions
 import platform.darwin.NSObject
 
@@ -19,7 +19,7 @@ private fun ensureGoogleMobileAdsStarted() {
 
 actual class RewardedAdController {
 
-    private var rewardedAd: GADRewardedInterstitialAd? = null
+    private var rewardedAd: GADRewardedAd? = null
 
     actual fun loadAd(
         adUnitId: String,
@@ -28,7 +28,7 @@ actual class RewardedAdController {
         onFailedToLoad: (String) -> Unit,
     ) {
         ensureGoogleMobileAdsStarted()
-        GADRewardedInterstitialAd.loadWithAdUnitID(adUnitId, GADRequest()) { ad, error ->
+        GADRewardedAd.loadWithAdUnitID(adUnitId, GADRequest()) { ad, error ->
             if (error != null) {
                 onFailedToLoad(error.localizedDescription)
                 return@loadWithAdUnitID
@@ -57,7 +57,7 @@ actual class RewardedAdController {
                 onDismissed()
             }
         }
-        ad.presentFromRootViewController(viewController = null) {
+        ad.presentFromRootViewController(rootViewController = null) {
             onUserEarnedReward()
         }
     }
@@ -66,4 +66,4 @@ actual class RewardedAdController {
 @Composable
 actual fun rememberAdPresentingHost(): Any? = null
 
-actual val rewardedAdUnitId: String = "ca-app-pub-3940256099942544/6978759866"
+actual val rewardedAdUnitId: String = BuildKonfig.rewardedAdUnitId

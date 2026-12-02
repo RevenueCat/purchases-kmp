@@ -3,6 +3,7 @@ package com.revenuecat.purchases.kmp.ktx
 import com.revenuecat.purchases.kmp.Purchases
 import com.revenuecat.purchases.kmp.models.BillingFeature
 import com.revenuecat.purchases.kmp.models.CacheFetchPolicy
+import com.revenuecat.purchases.kmp.models.ConfiguredAdRewards
 import com.revenuecat.purchases.kmp.models.CustomerInfo
 import com.revenuecat.purchases.kmp.models.GoogleReplacementMode
 import com.revenuecat.purchases.kmp.models.IntroEligibilityStatus
@@ -645,4 +646,21 @@ public suspend fun Purchases.awaitPollRewardVerification(
         trackingMetadata = trackingMetadata,
         onCompleted = { continuation.resume(it) },
     )
+}
+
+/**
+ * Resolves configured rewards for an exact, case-sensitive [adUnitId].
+ *
+ * Returns null when configuration is unavailable or malformed, or
+ * [ConfiguredAdRewards.NO_CONFIGURED_REWARD] when resolution succeeded with no configured reward.
+ * Uses cached native configuration when available and fetches it on demand otherwise.
+ */
+public suspend fun Purchases.awaitAdRewards(adUnitId: String): ConfiguredAdRewards? = awaitAdRewardsResult { callback ->
+    getAdRewards(adUnitId, callback)
+}
+
+internal suspend fun awaitAdRewardsResult(
+    request: (callback: (ConfiguredAdRewards?) -> Unit) -> Unit,
+): ConfiguredAdRewards? = suspendCoroutine { continuation ->
+    request { continuation.resume(it) }
 }

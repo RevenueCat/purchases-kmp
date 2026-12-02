@@ -158,6 +158,7 @@ buildkonfig {
     defaultConfigs {
         // apiKey is overridden in targetConfigs.
         buildConfigField(type = STRING, name = "apiKey", value = "")
+        buildConfigField(type = STRING, name = "rewardedAdUnitId", value = "")
         buildConfigField(
             type = STRING,
             name = "appUserId",
@@ -166,6 +167,14 @@ buildkonfig {
     }
     targetConfigs {
         create("android") {
+            buildConfigField(
+                type = STRING,
+                name = "rewardedAdUnitId",
+                value = project.rootProject
+                    .getLocalProperty("admob.rewardedAdUnitId.google")
+                    .orEmpty()
+                    .ifBlank { "ca-app-pub-3940256099942544/5224354917" }
+            )
             buildConfigField(
                 type = STRING,
                 name = "apiKey",
@@ -180,6 +189,14 @@ buildkonfig {
             "iosSimulatorArm64",
         ).forEach { iosTarget ->
             create(iosTarget) {
+                buildConfigField(
+                    type = STRING,
+                    name = "rewardedAdUnitId",
+                    value = project.rootProject
+                        .getLocalProperty("admob.rewardedAdUnitId.apple")
+                        .orEmpty()
+                        .ifBlank { "ca-app-pub-3940256099942544/1712485313" }
+                )
                 buildConfigField(
                     type = STRING,
                     name = "apiKey",

@@ -7,9 +7,9 @@ import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.rewarded.RewardedAd
+import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.google.android.gms.ads.rewarded.ServerSideVerificationOptions
-import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAd
-import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAdLoadCallback
 
 private var didStartGoogleMobileAds = false
 
@@ -21,7 +21,7 @@ private fun ensureGoogleMobileAdsStarted(activity: Activity) {
 
 actual class RewardedAdController {
 
-    private var rewardedAd: RewardedInterstitialAd? = null
+    private var rewardedAd: RewardedAd? = null
 
     actual fun loadAd(
         adUnitId: String,
@@ -34,12 +34,12 @@ actual class RewardedAdController {
             return
         }
         ensureGoogleMobileAdsStarted(activity)
-        RewardedInterstitialAd.load(
+        RewardedAd.load(
             activity,
             adUnitId,
             AdRequest.Builder().build(),
-            object : RewardedInterstitialAdLoadCallback() {
-                override fun onAdLoaded(ad: RewardedInterstitialAd) {
+            object : RewardedAdLoadCallback() {
+                override fun onAdLoaded(ad: RewardedAd) {
                     rewardedAd = ad
                     onLoaded(ad.responseInfo.responseId.orEmpty())
                 }
@@ -80,4 +80,4 @@ actual class RewardedAdController {
 @Composable
 actual fun rememberAdPresentingHost(): Any? = LocalContext.current as? Activity
 
-actual val rewardedAdUnitId: String = "ca-app-pub-3940256099942544/5354046379"
+actual val rewardedAdUnitId: String = BuildKonfig.rewardedAdUnitId

@@ -129,6 +129,10 @@ fun RewardVerificationTestingScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
+        ConfiguredAdRewardsCard(adUnitId = rewardedAdUnitId)
+
+        Spacer(modifier = Modifier.height(24.dp))
+
         Button(
             onClick = { loadAd() },
             modifier = Modifier.fillMaxWidth()

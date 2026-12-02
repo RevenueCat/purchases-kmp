@@ -18,7 +18,7 @@ When implementing features or debugging, check these repos for reference and pat
 **Do NOT introduce breaking changes to the public API.** The SDK is used by production apps.
 
 **Safe changes:**
-- Adding new optional parameters to existing methods
+- Adding overloads while preserving existing signatures
 - Adding new classes, methods, or properties
 - Bug fixes that don't change method signatures
 - Internal implementation changes
@@ -30,6 +30,16 @@ When implementing features or debugging, check these repos for reference and pat
 - Modifying behavior in ways that break existing integrations
 
 The project uses **kotlinx.binary-compatibility-validator** for API stability checking.
+
+For new public value objects, prefer `@Poko` over `data class`. This avoids exposing generated `copy` and `componentN` methods as public API. Follow existing model conventions and native SDK patterns. Do not convert released data classes without reviewing compatibility.
+
+Avoid new public sealed hierarchies or enums. For SDK-owned hierarchies that developers should not implement, prefer non-sealed abstract classes with private or internal constructors. This requires consumers to handle future variants with an `else` branch in exhaustive `when` expressions. Existing sealed hierarchies and enums are not precedents; do not change released APIs without reviewing compatibility.
+
+Keep new constructors and implementation helpers private or internal unless apps need to call them. When access across SDK modules requires public visibility, mark the constructor or helper with `@InternalRevenueCatApi` and opt in only at SDK call sites. Do not mark the entire model internal when apps need to read its properties. Review compatibility before restricting released APIs.
+
+Require explicit arguments for data passed between SDK layers, including nullable or empty values. Reserve defaults for deliberately optional behavior; default arguments alone do not preserve existing JVM signatures when adding parameters.
+
+Validate external data at the input boundary and use the API's existing error handling. Avoid throwing validation checks in SDK response-model constructors.
 
 ## Code Structure
 
