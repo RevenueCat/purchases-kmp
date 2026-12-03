@@ -302,25 +302,13 @@ def get_ios_version
   version
 end
 
-def get_billing_client_version(android_version)
-  require 'base64'
-  response = Fastlane::Helper::GitHubHelper.github_api_call_with_retry(
-    server_url: 'https://api.github.com',
-    api_token: ENV["GITHUB_TOKEN"],
-    http_method: 'GET',
-    path: "/repos/RevenueCat/purchases-android/contents/gradle/libs.versions.toml?ref=#{android_version}"
-  )
-  contents = Base64.decode64(response[:json]['content'])
-  matches = contents.match('bc8 = "(.*)"')
-  UI.user_error!("Could not find Play Billing Library version for purchases-android #{android_version}") unless matches
-  matches.captures[0]
-end
-
-
 def update_versions_file(sdk_version)
   android_version = get_android_version
   ios_version = get_ios_version
-  billing_version = get_billing_client_version(android_version)
+  billing_version = Fastlane::Helper::UpdateHybridsVersionsFileHelper.get_android_billing_client_version(
+    android_version,
+    ENV["GITHUB_TOKEN"]
+  )
 
   UI.message("Android version: #{android_version}")
   UI.message("iOS version: #{ios_version}")
