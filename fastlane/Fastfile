@@ -10,7 +10,7 @@
 #     https://docs.fastlane.tools/plugins/available-plugins
 #
 
-INTERNAL_REPO_NAME = "purchases-kmp_internal"
+INTERNAL_REPO_NAME = current_repo_name
 PUBLIC_REPO_NAME = "purchases-kmp"
 PATH_CHANGELOG_LATEST = './CHANGELOG-LATEST.md'
 PATH_CHANGELOG = './CHANGELOG.md'
@@ -85,11 +85,7 @@ end
 
 desc "Tags the current branch with the current version number"
 lane :tag_current_branch do |options|
-  version_number = current_version_number
-  check_no_git_tag_exists(version_number)
-
-  add_git_tag(tag: version_number)
-  push_git_tags(tag: version_number)
+  create_release_tag(version: current_version_number)
 end
 
 desc "Publish the SDK if the current version is a SNAPSHOT version"
@@ -341,12 +337,6 @@ def update_versions_file(sdk_version)
   ].join(' | ')
   lines.insert(2, "| #{new_line} |\n")
   File.write(versions_path, lines.join)
-end
-
-def check_no_git_tag_exists(version_number)
-  if git_tag_exists(tag: version_number, remote: true, remote_name: 'origin')
-    raise "git tag with version #{version_number} already exists!"
-  end
 end
 
 # Publishes the SDK. If the current version is a SNAPSHOT version, it will be published
