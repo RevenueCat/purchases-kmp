@@ -13,13 +13,15 @@ on:
 jobs:
   generate-api-reference:
     if: github.repository_visibility == 'public'
-    runs-on: ubuntu-latest
+    runs-on: macos-15
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           ref: ${{ inputs.tag }}
+      - name: Check out purchases-ios submodule
+        run: git -c "url.https://github.com/.insteadOf=git@github.com:" submodule update --init upstream/purchases-ios
       - uses: gradle/actions/wrapper-validation@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
       - name: Set up JDK 17
         uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
@@ -30,6 +32,8 @@ jobs:
         uses: gradle/actions/setup-gradle@417ae3ccd767c252f5661f1ace9f835f9654f2b5 # v3.1.0
       - name: Generate Dokkatoo site
         run: ./gradlew :dokkatooGenerate
+        env:
+          DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
         with:
