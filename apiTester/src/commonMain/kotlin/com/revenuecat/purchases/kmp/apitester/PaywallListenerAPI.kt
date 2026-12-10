@@ -4,6 +4,7 @@ import com.revenuecat.purchases.kmp.models.CustomerInfo
 import com.revenuecat.purchases.kmp.models.Package
 import com.revenuecat.purchases.kmp.models.PurchasesError
 import com.revenuecat.purchases.kmp.models.StoreTransaction
+import com.revenuecat.purchases.kmp.ui.revenuecatui.FlowEvent
 import com.revenuecat.purchases.kmp.ui.revenuecatui.PaywallInteractionEvent
 import com.revenuecat.purchases.kmp.ui.revenuecatui.PaywallListener
 
@@ -49,6 +50,14 @@ private class PaywallListenerAPI {
 
             override fun onUrlOpened(url: String) {
                 super.onUrlOpened(url)
+            }
+
+            override fun onFlowEvent(event: FlowEvent) {
+                super.onFlowEvent(event)
+                val rawProperties: Map<String, Any> = event.rawProperties
+                val eventType: String? = event.getProperty(FlowEvent.Keys.EVENT_TYPE)
+                val screenTypes: List<String>? = event.getProperty(FlowEvent.Keys.SCREEN_TYPE)
+                val started: String = FlowEvent.EventTypes.FLOW_STEP_STARTED
             }
 
             override fun onInteraction(event: PaywallInteractionEvent) {

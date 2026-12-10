@@ -22,6 +22,7 @@ import com.revenuecat.purchases.kn.core.RCPackage
 import com.revenuecat.purchases.kn.core.RCStoreTransaction
 import com.revenuecat.purchases.kn.ui.RCPaywallViewController
 import com.revenuecat.purchases.kn.ui.RCPaywallViewControllerDelegateProtocol
+import com.revenuecat.purchases.kn.ui.RCFlowEvent
 import com.revenuecat.purchases.kn.ui.RCPaywallInteractionEvent
 import com.revenuecat.purchases.kn.ui.RCCustomerInfo as RCCustomerInfoFromKnUi
 import com.revenuecat.purchases.kn.ui.RCPackage as RCPackageFromKnUi
@@ -111,6 +112,18 @@ internal class IosPaywallDelegate(
         listener?.onInteraction(PaywallInteractionEvent(didTrackInteraction.rawProperties().toKotlinValues()))
     }
 
+    @ObjCSignatureOverride
+    @Suppress("CONFLICTING_OVERLOADS", "PARAMETER_NAME_CHANGED_ON_OVERRIDE")
+    override fun paywallViewController(
+        controller: RCPaywallViewController,
+        didTrackFlowEvent: RCFlowEvent
+    ) {
+        runCatching { listener?.onFlowEvent(FlowEvent(didTrackFlowEvent.rawProperties().toKotlinValues())) }
+            .onFailure { error ->
+                Purchases.logHandler.e(tag = "Purchases", msg = "PaywallListener.onFlowEvent threw", throwable = error)
+            }
+    }
+
     override fun paywallViewController(
         controller: RCPaywallViewController,
         didChangeSizeTo: CValue<CGSize>
@@ -136,7 +149,7 @@ internal fun PaywallListener.notifyPurchaseCompleted(
     }
 }
 
-private fun Map<Any?, *>.toKotlinValues(): Map<String, Any> =
+internal fun Map<Any?, *>.toKotlinValues(): Map<String, Any> =
     entries.mapNotNull { (key, value) ->
         val name = key as? String ?: return@mapNotNull null
         val kotlinValue = if (value is NSNumber) value.toKotlinValue() else value

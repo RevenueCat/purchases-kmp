@@ -73,4 +73,7 @@ public interface PaywallListener {
      * [PaywallInteractionEvent.Keys] for the available properties.
      */
     public fun onInteraction(event: PaywallInteractionEvent) {}
+
+    /** Called for Flow step events and paywall impressions and closes. */
+    public fun onFlowEvent(event: FlowEvent) {}
 }

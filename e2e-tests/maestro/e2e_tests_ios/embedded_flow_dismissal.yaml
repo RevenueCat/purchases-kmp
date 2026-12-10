@@ -1,0 +1,24 @@
+appId: com.revenuecat.automatedsdktests
+name: Remove an embedded Flow from the public KMP Paywall API
+
+---
+- clearState
+- launchApp:
+    arguments:
+        e2e_test_flow: embedded_flow_dismissal
+- extendedWaitUntil:
+    visible: "Open embedded Flow"
+    timeout: 30000
+- tapOn: "Open embedded Flow"
+- extendedWaitUntil:
+    visible: "Flow step started"
+    timeout: 15000
+- tapOn: "Continue 1/3"
+- tapOn: "Continue 2/3"
+- extendedWaitUntil:
+    visible: "Remove embedded Flow"
+    timeout: 15000
+- tapOn: "Remove embedded Flow"
+- extendedWaitUntil:
+    visible: "Flow close: 1, paywall close: 1"
+    timeout: 5000

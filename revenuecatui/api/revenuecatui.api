@@ -44,6 +44,58 @@ public final class com/revenuecat/purchases/kmp/ui/revenuecatui/CustomerCenterKt
 	public static final fun CustomerCenter (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class com/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent {
+	public static final field $stable I
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProperty (Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;)Ljava/lang/Object;
+	public final fun getRawProperties ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$EventTypes {
+	public static final field $stable I
+	public static final field FLOW_CLOSE Ljava/lang/String;
+	public static final field FLOW_STEP_COMPLETED Ljava/lang/String;
+	public static final field FLOW_STEP_STARTED Ljava/lang/String;
+	public static final field INSTANCE Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$EventTypes;
+	public static final field PAYWALL_CLOSE Ljava/lang/String;
+	public static final field PAYWALL_IMPRESSION Ljava/lang/String;
+}
+
+public final class com/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key {
+	public static final field $stable I
+	public final fun getName ()Ljava/lang/String;
+}
+
+public final class com/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Keys {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Keys;
+	public final fun getDARK_MODE ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getDISPLAY_MODE ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getENTRY_REASON ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getEVENT_TYPE ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getEXPERIMENT_ID ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getEXPERIMENT_VARIANT ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getFLOW_ID ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getFLOW_NAME ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getFROM_STEP_ID ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getIS_FIRST_STEP ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getIS_LAST_STEP ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getLOCALE ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getOFFERING_ID ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getPAYWALL_ID ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getPAYWALL_REVISION ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getSCREEN_NAME ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getSCREEN_TYPE ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getSESSION_ID ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getSTEP_ID ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getSTEP_TYPE ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getTIMESTAMP ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getTO_STEP_ID ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+	public final fun getTRACE_ID ()Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent$Key;
+}
+
 public final class com/revenuecat/purchases/kmp/ui/revenuecatui/OriginalTemplatePaywallFooterKt {
 	public static final fun OriginalTemplatePaywallFooter (Lcom/revenuecat/purchases/kmp/ui/revenuecatui/PaywallOptions;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
@@ -116,6 +168,7 @@ public final class com/revenuecat/purchases/kmp/ui/revenuecatui/PaywallKt {
 }
 
 public abstract interface class com/revenuecat/purchases/kmp/ui/revenuecatui/PaywallListener {
+	public fun onFlowEvent (Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent;)V
 	public fun onInteraction (Lcom/revenuecat/purchases/kmp/ui/revenuecatui/PaywallInteractionEvent;)V
 	public fun onPurchaseCancelled ()V
 	public fun onPurchaseCompleted (Lcom/revenuecat/purchases/kmp/models/CustomerInfo;Lcom/revenuecat/purchases/kmp/models/StoreTransaction;)V
@@ -129,6 +182,7 @@ public abstract interface class com/revenuecat/purchases/kmp/ui/revenuecatui/Pay
 }
 
 public final class com/revenuecat/purchases/kmp/ui/revenuecatui/PaywallListener$DefaultImpls {
+	public static fun onFlowEvent (Lcom/revenuecat/purchases/kmp/ui/revenuecatui/PaywallListener;Lcom/revenuecat/purchases/kmp/ui/revenuecatui/FlowEvent;)V
 	public static fun onInteraction (Lcom/revenuecat/purchases/kmp/ui/revenuecatui/PaywallListener;Lcom/revenuecat/purchases/kmp/ui/revenuecatui/PaywallInteractionEvent;)V
 	public static fun onPurchaseCancelled (Lcom/revenuecat/purchases/kmp/ui/revenuecatui/PaywallListener;)V
 	public static fun onPurchaseCompleted (Lcom/revenuecat/purchases/kmp/ui/revenuecatui/PaywallListener;Lcom/revenuecat/purchases/kmp/models/CustomerInfo;Lcom/revenuecat/purchases/kmp/models/StoreTransaction;)V

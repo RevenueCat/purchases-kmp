@@ -16,6 +16,10 @@ data class TestCase(
 )
 
 val TEST_CASES: Map<String, TestCase> = mapOf(
+    "embedded_flow_dismissal" to TestCase(
+        title = "Embedded Flow dismissal",
+        screen = { EmbeddedFlowDismissalScreen() },
+    ),
     "purchase_through_paywall" to TestCase(
         title = "Purchase through paywall",
         screen = { onBack -> PurchaseThroughPaywallScreen(onBack) },
