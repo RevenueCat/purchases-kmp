@@ -384,6 +384,12 @@ private class PurchasesCommonAPI {
             store = Store.PLAY_STORE
             diagnosticsEnabled = true
             dangerousSettings = DangerousSettings(autoSyncPurchases = true)
+            dangerousSettings = DangerousSettings(
+                autoSyncPurchases = true,
+                forceAllowTestStoreInReleaseBuilds = true,
+            )
+            val forceAllowTestStoreInReleaseBuilds: Boolean =
+                dangerousSettings.forceAllowTestStoreInReleaseBuilds
             verificationMode = EntitlementVerificationMode.INFORMATIONAL
             pendingTransactionsForPrepaidPlansEnabled = true
             preferredUILocaleOverride = "de_DE"

@@ -843,9 +843,12 @@ final class com.revenuecat.purchases.kmp.models/CustomerInfo { // com.revenuecat
 
 final class com.revenuecat.purchases.kmp.models/DangerousSettings { // com.revenuecat.purchases.kmp.models/DangerousSettings|null[0]
     constructor <init>(kotlin/Boolean = ...) // com.revenuecat.purchases.kmp.models/DangerousSettings.<init>|<init>(kotlin.Boolean){}[0]
+    constructor <init>(kotlin/Boolean, kotlin/Boolean) // com.revenuecat.purchases.kmp.models/DangerousSettings.<init>|<init>(kotlin.Boolean;kotlin.Boolean){}[0]
 
     final val autoSyncPurchases // com.revenuecat.purchases.kmp.models/DangerousSettings.autoSyncPurchases|{}autoSyncPurchases[0]
         final fun <get-autoSyncPurchases>(): kotlin/Boolean // com.revenuecat.purchases.kmp.models/DangerousSettings.autoSyncPurchases.<get-autoSyncPurchases>|<get-autoSyncPurchases>(){}[0]
+    final val forceAllowTestStoreInReleaseBuilds // com.revenuecat.purchases.kmp.models/DangerousSettings.forceAllowTestStoreInReleaseBuilds|{}forceAllowTestStoreInReleaseBuilds[0]
+        final fun <get-forceAllowTestStoreInReleaseBuilds>(): kotlin/Boolean // com.revenuecat.purchases.kmp.models/DangerousSettings.forceAllowTestStoreInReleaseBuilds.<get-forceAllowTestStoreInReleaseBuilds>|<get-forceAllowTestStoreInReleaseBuilds>(){}[0]
 }
 
 final class com.revenuecat.purchases.kmp.models/DeviceIdentifierCollectionMode { // com.revenuecat.purchases.kmp.models/DeviceIdentifierCollectionMode|null[0]

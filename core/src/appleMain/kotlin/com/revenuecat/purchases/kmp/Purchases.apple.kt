@@ -172,7 +172,10 @@ public actual class Purchases private constructor(private val iosPurchases: IosP
         }
 
         private fun DangerousSettings.toIosDangerousSettings(): IosDangerousSettings =
-            IosDangerousSettings(autoSyncPurchases)
+            IosDangerousSettings(
+                autoSyncPurchases = autoSyncPurchases,
+                forceAllowTestStoreInReleaseBuilds = forceAllowTestStoreInReleaseBuilds,
+            )
 
         public actual fun parseAsWebPurchaseRedemption(url: String): WebPurchaseRedemption? {
             return if (IosPurchases.parseAsWebPurchaseRedemption(NSURL(string = url)) != null) {

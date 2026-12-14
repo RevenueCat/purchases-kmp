@@ -235,7 +235,9 @@ public final class com/revenuecat/purchases/kmp/models/DangerousSettings {
 	public fun <init> ()V
 	public fun <init> (Z)V
 	public synthetic fun <init> (ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (ZZ)V
 	public final fun getAutoSyncPurchases ()Z
+	public final fun getForceAllowTestStoreInReleaseBuilds ()Z
 }
 
 public final class com/revenuecat/purchases/kmp/models/DeviceIdentifierCollectionMode {

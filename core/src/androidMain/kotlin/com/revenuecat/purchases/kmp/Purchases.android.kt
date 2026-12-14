@@ -163,7 +163,9 @@ public actual class Purchases private constructor(private val androidPurchases: 
         ) { result -> callback(result) }
 
         private fun DangerousSettings.toAndroidDangerousSettings(): AndroidDangerousSettings =
-            AndroidDangerousSettings(autoSyncPurchases)
+            AndroidDangerousSettings(autoSyncPurchases).also {
+                if (forceAllowTestStoreInReleaseBuilds) it.forceAllowTestStoreInReleaseBuilds()
+            }
 
         public actual fun parseAsWebPurchaseRedemption(url: String): WebPurchaseRedemption? {
             return if (AndroidPurchases.parseAsWebPurchaseRedemption(url) != null) {
