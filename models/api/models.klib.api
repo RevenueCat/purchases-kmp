@@ -216,6 +216,7 @@ final enum class com.revenuecat.purchases.kmp.models/PurchasesErrorCode : kotlin
     enum entry InvalidReceiptError // com.revenuecat.purchases.kmp.models/PurchasesErrorCode.InvalidReceiptError|null[0]
     enum entry InvalidSubscriberAttributesError // com.revenuecat.purchases.kmp.models/PurchasesErrorCode.InvalidSubscriberAttributesError|null[0]
     enum entry InvalidWebPurchaseToken // com.revenuecat.purchases.kmp.models/PurchasesErrorCode.InvalidWebPurchaseToken|null[0]
+    enum entry ItemNotPurchasedError // com.revenuecat.purchases.kmp.models/PurchasesErrorCode.ItemNotPurchasedError|null[0]
     enum entry LogOutWithAnonymousUserError // com.revenuecat.purchases.kmp.models/PurchasesErrorCode.LogOutWithAnonymousUserError|null[0]
     enum entry MissingReceiptFileError // com.revenuecat.purchases.kmp.models/PurchasesErrorCode.MissingReceiptFileError|null[0]
     enum entry NetworkError // com.revenuecat.purchases.kmp.models/PurchasesErrorCode.NetworkError|null[0]

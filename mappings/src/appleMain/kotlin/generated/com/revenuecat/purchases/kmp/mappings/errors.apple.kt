@@ -57,5 +57,6 @@ private fun Long.toPurchasesErrorCode(): PurchasesErrorCode =
         40L -> PurchasesErrorCode.PurchaseBelongsToOtherUser
         41L -> PurchasesErrorCode.ExpiredWebPurchaseToken
         42L -> PurchasesErrorCode.TestStoreSimulatedPurchaseError
+        43L -> PurchasesErrorCode.ItemNotPurchasedError
         else -> PurchasesErrorCode.UnknownError
     }

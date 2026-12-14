@@ -536,6 +536,7 @@ public final class com/revenuecat/purchases/kmp/models/PurchasesErrorCode : java
 	public static final field InvalidReceiptError Lcom/revenuecat/purchases/kmp/models/PurchasesErrorCode;
 	public static final field InvalidSubscriberAttributesError Lcom/revenuecat/purchases/kmp/models/PurchasesErrorCode;
 	public static final field InvalidWebPurchaseToken Lcom/revenuecat/purchases/kmp/models/PurchasesErrorCode;
+	public static final field ItemNotPurchasedError Lcom/revenuecat/purchases/kmp/models/PurchasesErrorCode;
 	public static final field LogOutWithAnonymousUserError Lcom/revenuecat/purchases/kmp/models/PurchasesErrorCode;
 	public static final field MissingReceiptFileError Lcom/revenuecat/purchases/kmp/models/PurchasesErrorCode;
 	public static final field NetworkError Lcom/revenuecat/purchases/kmp/models/PurchasesErrorCode;

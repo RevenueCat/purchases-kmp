@@ -43,4 +43,5 @@ internal fun RcPurchasesErrorCode.toPurchasesErrorCode(): PurchasesErrorCode =
         RcPurchasesErrorCode.CustomerInfoError -> PurchasesErrorCode.CustomerInfoError
         RcPurchasesErrorCode.SignatureVerificationError -> PurchasesErrorCode.SignatureVerificationError
         RcPurchasesErrorCode.TestStoreSimulatedPurchaseError -> PurchasesErrorCode.TestStoreSimulatedPurchaseError
+        RcPurchasesErrorCode.ItemNotPurchasedError -> PurchasesErrorCode.ItemNotPurchasedError
     }
