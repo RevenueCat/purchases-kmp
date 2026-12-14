@@ -1,3 +1,20 @@
+## 4.5.0
+## RevenueCat SDK
+### ✨ New Features
+* feat: expose flow events to KMP paywall listeners ([`b470b29`](https://github.com/RevenueCat/purchases-kmp/commit/b470b2952452bc83d86baba9a5607b23b19d836b)) via Takeichi Kanzaki Cabrera (@tkanzakic) ([RevenueCat/purchases-kmp_internal#44](https://github.com/RevenueCat/purchases-kmp_internal/pull/44))
+### 📦 Dependency Updates
+* \[RENOVATE\] Update purchases-android to v11.9.0 and add new ItemNotPurchasedError error code ([`56a3772`](https://github.com/RevenueCat/purchases-kmp/commit/56a3772a84980dc23900a9f21f02c1a0db5a421e)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases-kmp_internal#80](https://github.com/RevenueCat/purchases-kmp_internal/pull/80))
+* \[RENOVATE\] Update dependency fastlane-plugin-revenuecat_internal to v0.7.0 ([`a6a5b3e`](https://github.com/RevenueCat/purchases-kmp/commit/a6a5b3eda215ce874970bf9610f3b958e6d8d974)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases-kmp_internal#81](https://github.com/RevenueCat/purchases-kmp_internal/pull/81))
+* \[RENOVATE\] Update dependency upstream/purchases-ios to v5.109.0 ([`0f03405`](https://github.com/RevenueCat/purchases-kmp/commit/0f0340556ddbf51047f4307d7777f8574b67744e)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases-kmp_internal#79](https://github.com/RevenueCat/purchases-kmp_internal/pull/79))
+* \[RENOVATE\] Update dependency revenuecat to v6.6.0 ([`2b66973`](https://github.com/RevenueCat/purchases-kmp/commit/2b66973addfeed50e742522fcd9f10d1274f6643)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases-kmp_internal#66](https://github.com/RevenueCat/purchases-kmp_internal/pull/66))
+
+### 🔄 Other Changes
+* ci: develop, export and release kmp from the monorepo ([`26245d4`](https://github.com/RevenueCat/purchases-kmp/commit/26245d479e1c3412a11a15c070196914fc083b9e)) via Álvaro Brey (@AlvaroBrey) ([RevenueCat/purchases#81](https://github.com/RevenueCat/purchases/pull/81))
+* ci: link public commits and internal PRs in release notes ([`30e4820`](https://github.com/RevenueCat/purchases-kmp/commit/30e4820527879d89275139a5fb5e90597ce16431)) via Antonio Pallares (@ajpallares) ([RevenueCat/purchases-kmp_internal#76](https://github.com/RevenueCat/purchases-kmp_internal/pull/76))
+* Add `DangerousSettings.forceAllowTestStoreInReleaseBuilds` ([`0fe5c67`](https://github.com/RevenueCat/purchases-kmp/commit/0fe5c674ae3867b25950b76e53cde488f1348c20)) via Toni Rico (@tonidero) ([RevenueCat/purchases-kmp_internal#78](https://github.com/RevenueCat/purchases-kmp_internal/pull/78))
+* ci: build the reference docs on macOS ([`7deba12`](https://github.com/RevenueCat/purchases-kmp/commit/7deba125fbce5d482afaf9921f17f5c847b49315)) via Álvaro Brey (@AlvaroBrey) ([RevenueCat/purchases-kmp_internal#75](https://github.com/RevenueCat/purchases-kmp_internal/pull/75))
+* ci: pin the pages artifact upload and allow republishing docs for a tag ([`1bddcbb`](https://github.com/RevenueCat/purchases-kmp/commit/1bddcbbd89ed8848f4dea8e88f2e8c5b372b31aa)) via Álvaro Brey (@AlvaroBrey) ([RevenueCat/purchases-kmp_internal#74](https://github.com/RevenueCat/purchases-kmp_internal/pull/74))
+
 ## 4.4.0
 ## RevenueCat SDK
 ### 📦 Dependency Updates
