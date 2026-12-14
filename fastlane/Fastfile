@@ -34,7 +34,7 @@ lane :bump do |options|
     automatic_release: options[:automatic_release],
     versions_file_path: PATH_VERSIONS,
     is_prerelease: options[:is_prerelease],
-    omit_pr_references_in_changelog_files: true
+    public_repo_name: PUBLIC_REPO_NAME
   )
   update_versions_file(current_version_number)
   commit_current_changes(commit_message: 'Updates VERSIONS.md')
@@ -68,7 +68,7 @@ lane :hotfix do |options|
     changelog_path: PATH_CHANGELOG,
     files_to_update: FILES_WITH_SDK_VERSION,
     repo_name: INTERNAL_REPO_NAME,
-    omit_pr_references_in_changelog_files: true,
+    public_repo_name: PUBLIC_REPO_NAME,
     dry_run: options[:dry_run]
   )
 end
