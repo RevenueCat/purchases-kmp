@@ -2,6 +2,10 @@
 
 This file provides guidance to AI coding agents when working with code in this repository.
 
+## Where to make changes
+
+RevenueCat employees should make SDK changes in [`RevenueCat/purchases`](https://github.com/RevenueCat/purchases). External contributors should open pull requests in [`RevenueCat/purchases-kmp`](https://github.com/RevenueCat/purchases-kmp).
+
 ## Project Overview
 
 RevenueCat's official Kotlin Multiplatform (KMP) SDK for in-app purchases and subscriptions. Enables code sharing between iOS and Android platforms using Kotlin Multiplatform.
