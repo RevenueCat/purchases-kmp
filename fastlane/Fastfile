@@ -333,11 +333,11 @@ end
 # This requires the following environment variables to be set:
 # - MAVEN_CENTRAL_PORTAL_USERNAME
 # - MAVEN_CENTRAL_PORTAL_PASSWORD
-# - SIGNING_GPG_IN_MEMORY
-# - GPG_SIGNING_KEY_PW_NEW
+# - SIGNING_GPG_IN_MEMORY (releases only)
+# - GPG_SIGNING_KEY_PW_NEW (releases only)
 #
-# These are set on CircleCI by providing the maven-central-publishing context when
-# running the publish job.
+# These are set on CircleCI by providing the maven-snapshot-publishing or
+# maven-release-publishing context when running the publish job.
 def publish
   version = current_version_number
   UI.verbose("Publishing #{version}")
