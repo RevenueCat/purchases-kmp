@@ -15,6 +15,14 @@ import com.revenuecat.purchases.kn.core.additional.AppleApiAvailability
 
 @OptIn(ExperimentalForeignApi::class, InternalRevenueCatApi::class)
 public actual class AdTracker internal constructor() {
+    public actual var isEnabled: Boolean
+        get() = appleApiAvailability.isAdTrackingAPIAvailable() && AdTracking.getEnabled()
+        set(value) {
+            if (appleApiAvailability.isAdTrackingAPIAvailable()) {
+                AdTracking.setEnabled(value)
+            }
+        }
+
     public actual fun trackAdDisplayed(data: AdDisplayedData) {
         if (!isAvailable()) return
         AdTracking.trackAdDisplayedWithNetworkName(

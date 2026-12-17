@@ -4,6 +4,8 @@ import com.revenuecat.purchases.kmp.models.DeviceIdentifierCollectionMode
 import com.revenuecat.purchases.kmp.models.EntitlementVerificationMode
 import com.revenuecat.purchases.kmp.models.PurchasesAreCompletedBy
 import com.revenuecat.purchases.kmp.models.StoreKitVersion
+import com.revenuecat.purchases.kn.core.additional.AppleApiAvailability
+import kotlinx.cinterop.ExperimentalForeignApi
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -107,6 +109,33 @@ class PurchasesConfigurationTests {
             .build()
 
         assertEquals(false, config.enableExternalPurchasesInSimulator)
+    }
+
+    @Test
+    fun `adTrackingEnabled is true by default`() {
+        assertEquals(true, PurchasesConfiguration(apiKey = "abc123").adTrackingEnabled)
+    }
+
+    @Test
+    fun `ad tracking can be disabled with the DSL and fluent builder`() {
+        val dslConfig = PurchasesConfiguration(apiKey = "abc123") { adTrackingEnabled = false }
+        val fluentConfig = PurchasesConfiguration.Builder("abc123").adTrackingEnabled(false).build()
+
+        assertEquals(false, dslConfig.adTrackingEnabled)
+        assertEquals(false, fluentConfig.adTrackingEnabled)
+    }
+
+    @OptIn(ExperimentalForeignApi::class)
+    @Test
+    fun `configuration disables the native tracker and runtime writes follow Apple availability`() {
+        val purchases = Purchases.configure(PurchasesConfiguration(apiKey = "test_api_key") {
+            adTrackingEnabled = false
+        })
+        val tracker = purchases.adTracker
+
+        assertEquals(false, tracker.isEnabled)
+        tracker.isEnabled = true
+        assertEquals(AppleApiAvailability().isAdTrackingAPIAvailable(), tracker.isEnabled)
     }
 
     @Test

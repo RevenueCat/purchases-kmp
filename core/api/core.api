@@ -1,4 +1,6 @@
 public final class com/revenuecat/purchases/kmp/AdTracker {
+	public final fun isEnabled ()Z
+	public final fun setEnabled (Z)V
 	public final fun trackAdDisplayed (Lcom/revenuecat/purchases/kmp/models/AdDisplayedData;)V
 	public final fun trackAdFailedToLoad (Lcom/revenuecat/purchases/kmp/models/AdFailedToLoadData;)V
 	public final fun trackAdLoaded (Lcom/revenuecat/purchases/kmp/models/AdLoadedData;)V
@@ -148,7 +150,8 @@ public final class com/revenuecat/purchases/kmp/PurchasesApplicationProvider : a
 }
 
 public final class com/revenuecat/purchases/kmp/PurchasesConfiguration {
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/revenuecat/purchases/kmp/models/PurchasesAreCompletedBy;Ljava/lang/String;Lcom/revenuecat/purchases/kmp/models/StoreKitVersion;ZLcom/revenuecat/purchases/kmp/models/Store;ZLcom/revenuecat/purchases/kmp/models/DangerousSettings;Lcom/revenuecat/purchases/kmp/models/EntitlementVerificationMode;Ljava/lang/Boolean;Ljava/lang/String;Lcom/revenuecat/purchases/kmp/models/DeviceIdentifierCollectionMode;ZZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/revenuecat/purchases/kmp/models/PurchasesAreCompletedBy;Ljava/lang/String;Lcom/revenuecat/purchases/kmp/models/StoreKitVersion;ZLcom/revenuecat/purchases/kmp/models/Store;ZLcom/revenuecat/purchases/kmp/models/DangerousSettings;Lcom/revenuecat/purchases/kmp/models/EntitlementVerificationMode;Ljava/lang/Boolean;Ljava/lang/String;Lcom/revenuecat/purchases/kmp/models/DeviceIdentifierCollectionMode;ZZZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAdTrackingEnabled ()Z
 	public final fun getApiKey ()Ljava/lang/String;
 	public final fun getAppUserId ()Ljava/lang/String;
 	public final fun getDangerousSettings ()Lcom/revenuecat/purchases/kmp/models/DangerousSettings;
@@ -169,6 +172,7 @@ public final class com/revenuecat/purchases/kmp/PurchasesConfiguration {
 
 public final class com/revenuecat/purchases/kmp/PurchasesConfiguration$Builder {
 	public fun <init> (Ljava/lang/String;)V
+	public final fun adTrackingEnabled (Z)Lcom/revenuecat/purchases/kmp/PurchasesConfiguration$Builder;
 	public final fun apiKey (Ljava/lang/String;)Lcom/revenuecat/purchases/kmp/PurchasesConfiguration$Builder;
 	public final fun appUserId (Ljava/lang/String;)Lcom/revenuecat/purchases/kmp/PurchasesConfiguration$Builder;
 	public final fun build ()Lcom/revenuecat/purchases/kmp/PurchasesConfiguration;
@@ -176,6 +180,7 @@ public final class com/revenuecat/purchases/kmp/PurchasesConfiguration$Builder {
 	public final fun deviceIdentifierCollectionMode (Lcom/revenuecat/purchases/kmp/models/DeviceIdentifierCollectionMode;)Lcom/revenuecat/purchases/kmp/PurchasesConfiguration$Builder;
 	public final fun diagnosticsEnabled (Z)Lcom/revenuecat/purchases/kmp/PurchasesConfiguration$Builder;
 	public final fun enableExternalPurchasesInSimulator (Z)Lcom/revenuecat/purchases/kmp/PurchasesConfiguration$Builder;
+	public final fun getAdTrackingEnabled ()Z
 	public final fun getApiKey ()Ljava/lang/String;
 	public final fun getAppUserId ()Ljava/lang/String;
 	public final fun getDangerousSettings ()Lcom/revenuecat/purchases/kmp/models/DangerousSettings;
@@ -192,6 +197,7 @@ public final class com/revenuecat/purchases/kmp/PurchasesConfiguration$Builder {
 	public final fun pendingTransactionsForPrepaidPlansEnabled (Z)Lcom/revenuecat/purchases/kmp/PurchasesConfiguration$Builder;
 	public final fun preferredUILocaleOverride (Ljava/lang/String;)Lcom/revenuecat/purchases/kmp/PurchasesConfiguration$Builder;
 	public final fun purchasesAreCompletedBy (Lcom/revenuecat/purchases/kmp/models/PurchasesAreCompletedBy;)Lcom/revenuecat/purchases/kmp/PurchasesConfiguration$Builder;
+	public final synthetic fun setAdTrackingEnabled (Z)V
 	public final synthetic fun setApiKey (Ljava/lang/String;)V
 	public final synthetic fun setAppUserId (Ljava/lang/String;)V
 	public final synthetic fun setDangerousSettings (Lcom/revenuecat/purchases/kmp/models/DangerousSettings;)V

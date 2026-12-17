@@ -8,6 +8,21 @@ import RevenueCat
 public class AdTracking: NSObject {
 
     @objc
+    public static func configure(builder: Configuration.Builder, adTrackingEnabled: Bool) {
+        _ = builder.with(adTrackingEnabled: adTrackingEnabled)
+    }
+
+    @objc
+    public static func getEnabled() -> Bool {
+        return Purchases.shared.adTracker.isEnabled
+    }
+
+    @objc
+    public static func setEnabled(_ enabled: Bool) {
+        Purchases.shared.adTracker.isEnabled = enabled
+    }
+
+    @objc
     public static func trackAdDisplayed(
         networkName: String?,
         mediatorName: String,

@@ -58,6 +58,7 @@ import platform.Foundation.NSError
 import platform.Foundation.NSURL
 import platform.Foundation.NSUserDefaults
 import com.revenuecat.purchases.kn.core.additional.AdRewardConfigurationProvider
+import com.revenuecat.purchases.kn.core.additional.AdTracking
 import com.revenuecat.purchases.kn.core.additional.RewardVerification
 import com.revenuecat.purchases.kn.core.RCConfiguration
 import com.revenuecat.purchases.kn.core.RCCustomPaywallImpressionParams
@@ -158,6 +159,14 @@ public actual class Purchases private constructor(private val iosPurchases: IosP
                             useExternalPurchaseCustomLinks = configuration.useExternalPurchaseCustomLinks,
                             enableExternalPurchasesInSimulator = configuration.enableExternalPurchasesInSimulator
                         )
+                    }
+                    .apply {
+                        if (appleApiAvailability.isAdTrackingAPIAvailable()) {
+                            AdTracking.configureWithBuilder(
+                                builder = this as objcnames.classes.RCConfigurationBuilder,
+                                adTrackingEnabled = configuration.adTrackingEnabled,
+                            )
+                        }
                     }
                     .build()
             )

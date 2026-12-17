@@ -141,6 +141,7 @@ public actual class Purchases private constructor(private val androidPurchases: 
                             pendingTransactionsForPrepaidPlansEnabled ?: false
                         )
                         .preferredUILocaleOverride(preferredUILocaleOverride)
+                        .adTrackingEnabled(adTrackingEnabled)
                         .apply {
                             configuration.deviceIdentifierCollectionMode?.let {
                                 deviceIdentifierCollectionMode(it.toAndroidDeviceIdentifierCollectionMode())

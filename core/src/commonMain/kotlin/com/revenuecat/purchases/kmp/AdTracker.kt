@@ -16,6 +16,12 @@ import com.revenuecat.purchases.kmp.models.AdRewardPromptShownData
  */
 public expect class AdTracker {
     /**
+     * Whether the SDK records new ad events. The initial value comes from [PurchasesConfiguration.adTrackingEnabled].
+     * On versions earlier than iOS 15 or watchOS 8, reads return `false` and writes have no effect.
+     */
+    public var isEnabled: Boolean
+
+    /**
      * Tracks when an ad is displayed to the user.
      *
      * @param data The ad display event data.

@@ -7,6 +7,11 @@ import com.revenuecat.purchases.kmp.models.AdRewardEarnedUnverifiedData
 
 @Suppress("unused", "UNUSED_VARIABLE")
 private class AdTrackerAPI {
+    fun checkIsEnabled(adTracker: AdTracker) {
+        val enabled: Boolean = adTracker.isEnabled
+        adTracker.isEnabled = !enabled
+    }
+
     fun checkTrackAdRewardEarnedUnverified(adTracker: AdTracker) {
         val data = AdRewardEarnedUnverifiedData(
             networkName = "TestNetwork",

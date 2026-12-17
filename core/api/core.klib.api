@@ -52,6 +52,10 @@ final class com.revenuecat.purchases.kmp.ktx/SuccessfulPurchase { // com.revenue
 }
 
 final class com.revenuecat.purchases.kmp/AdTracker { // com.revenuecat.purchases.kmp/AdTracker|null[0]
+    final var isEnabled // com.revenuecat.purchases.kmp/AdTracker.isEnabled|{}isEnabled[0]
+        final fun <get-isEnabled>(): kotlin/Boolean // com.revenuecat.purchases.kmp/AdTracker.isEnabled.<get-isEnabled>|<get-isEnabled>(){}[0]
+        final fun <set-isEnabled>(kotlin/Boolean) // com.revenuecat.purchases.kmp/AdTracker.isEnabled.<set-isEnabled>|<set-isEnabled>(kotlin.Boolean){}[0]
+
     final fun trackAdDisplayed(com.revenuecat.purchases.kmp.models/AdDisplayedData) // com.revenuecat.purchases.kmp/AdTracker.trackAdDisplayed|trackAdDisplayed(com.revenuecat.purchases.kmp.models.AdDisplayedData){}[0]
     final fun trackAdFailedToLoad(com.revenuecat.purchases.kmp.models/AdFailedToLoadData) // com.revenuecat.purchases.kmp/AdTracker.trackAdFailedToLoad|trackAdFailedToLoad(com.revenuecat.purchases.kmp.models.AdFailedToLoadData){}[0]
     final fun trackAdLoaded(com.revenuecat.purchases.kmp.models/AdLoadedData) // com.revenuecat.purchases.kmp/AdTracker.trackAdLoaded|trackAdLoaded(com.revenuecat.purchases.kmp.models.AdLoadedData){}[0]
@@ -167,6 +171,8 @@ final class com.revenuecat.purchases.kmp/Purchases { // com.revenuecat.purchases
 }
 
 final class com.revenuecat.purchases.kmp/PurchasesConfiguration { // com.revenuecat.purchases.kmp/PurchasesConfiguration|null[0]
+    final val adTrackingEnabled // com.revenuecat.purchases.kmp/PurchasesConfiguration.adTrackingEnabled|{}adTrackingEnabled[0]
+        final fun <get-adTrackingEnabled>(): kotlin/Boolean // com.revenuecat.purchases.kmp/PurchasesConfiguration.adTrackingEnabled.<get-adTrackingEnabled>|<get-adTrackingEnabled>(){}[0]
     final val apiKey // com.revenuecat.purchases.kmp/PurchasesConfiguration.apiKey|{}apiKey[0]
         final fun <get-apiKey>(): kotlin/String // com.revenuecat.purchases.kmp/PurchasesConfiguration.apiKey.<get-apiKey>|<get-apiKey>(){}[0]
     final val appUserId // com.revenuecat.purchases.kmp/PurchasesConfiguration.appUserId|{}appUserId[0]
@@ -203,6 +209,9 @@ final class com.revenuecat.purchases.kmp/PurchasesConfiguration { // com.revenue
     final class Builder { // com.revenuecat.purchases.kmp/PurchasesConfiguration.Builder|null[0]
         constructor <init>(kotlin/String) // com.revenuecat.purchases.kmp/PurchasesConfiguration.Builder.<init>|<init>(kotlin.String){}[0]
 
+        final var adTrackingEnabled // com.revenuecat.purchases.kmp/PurchasesConfiguration.Builder.adTrackingEnabled|{}adTrackingEnabled[0]
+            final fun <get-adTrackingEnabled>(): kotlin/Boolean // com.revenuecat.purchases.kmp/PurchasesConfiguration.Builder.adTrackingEnabled.<get-adTrackingEnabled>|<get-adTrackingEnabled>(){}[0]
+            final fun <set-adTrackingEnabled>(kotlin/Boolean) // com.revenuecat.purchases.kmp/PurchasesConfiguration.Builder.adTrackingEnabled.<set-adTrackingEnabled>|<set-adTrackingEnabled>(kotlin.Boolean){}[0]
         final var apiKey // com.revenuecat.purchases.kmp/PurchasesConfiguration.Builder.apiKey|{}apiKey[0]
             final fun <get-apiKey>(): kotlin/String // com.revenuecat.purchases.kmp/PurchasesConfiguration.Builder.apiKey.<get-apiKey>|<get-apiKey>(){}[0]
             final fun <set-apiKey>(kotlin/String) // com.revenuecat.purchases.kmp/PurchasesConfiguration.Builder.apiKey.<set-apiKey>|<set-apiKey>(kotlin.String){}[0]
@@ -243,6 +252,7 @@ final class com.revenuecat.purchases.kmp/PurchasesConfiguration { // com.revenue
             final fun <get-verificationMode>(): com.revenuecat.purchases.kmp.models/EntitlementVerificationMode // com.revenuecat.purchases.kmp/PurchasesConfiguration.Builder.verificationMode.<get-verificationMode>|<get-verificationMode>(){}[0]
             final fun <set-verificationMode>(com.revenuecat.purchases.kmp.models/EntitlementVerificationMode) // com.revenuecat.purchases.kmp/PurchasesConfiguration.Builder.verificationMode.<set-verificationMode>|<set-verificationMode>(com.revenuecat.purchases.kmp.models.EntitlementVerificationMode){}[0]
 
+        final fun adTrackingEnabled(kotlin/Boolean): com.revenuecat.purchases.kmp/PurchasesConfiguration.Builder // com.revenuecat.purchases.kmp/PurchasesConfiguration.Builder.adTrackingEnabled|adTrackingEnabled(kotlin.Boolean){}[0]
         final fun apiKey(kotlin/String): com.revenuecat.purchases.kmp/PurchasesConfiguration.Builder // com.revenuecat.purchases.kmp/PurchasesConfiguration.Builder.apiKey|apiKey(kotlin.String){}[0]
         final fun appUserId(kotlin/String): com.revenuecat.purchases.kmp/PurchasesConfiguration.Builder // com.revenuecat.purchases.kmp/PurchasesConfiguration.Builder.appUserId|appUserId(kotlin.String){}[0]
         final fun build(): com.revenuecat.purchases.kmp/PurchasesConfiguration // com.revenuecat.purchases.kmp/PurchasesConfiguration.Builder.build|build(){}[0]

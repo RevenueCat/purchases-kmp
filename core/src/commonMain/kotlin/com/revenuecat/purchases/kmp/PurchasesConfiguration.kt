@@ -28,6 +28,8 @@ public class PurchasesConfiguration private constructor(
     public val pendingTransactionsForPrepaidPlansEnabled: Boolean?,
     public val preferredUILocaleOverride: String?,
     public val deviceIdentifierCollectionMode: DeviceIdentifierCollectionMode?,
+    /** Whether recording new ad events starts enabled. See [Builder.adTrackingEnabled]. */
+    public val adTrackingEnabled: Boolean,
     /**
      * Whether a web purchase button that opens its link in the external browser goes through
      * Apple's external purchase custom link flow. See
@@ -63,6 +65,7 @@ public class PurchasesConfiguration private constructor(
                 "pendingTransactionsForPrepaidPlansEnabled=$pendingTransactionsForPrepaidPlansEnabled, " +
                 "preferredUILocaleOverride=$preferredUILocaleOverride, " +
                 "deviceIdentifierCollectionMode=$deviceIdentifierCollectionMode, " +
+                "adTrackingEnabled=$adTrackingEnabled, " +
                 "useExternalPurchaseCustomLinks=$useExternalPurchaseCustomLinks, " +
                 "enableExternalPurchasesInSimulator=$enableExternalPurchasesInSimulator" +
                 ")"
@@ -140,6 +143,10 @@ public class PurchasesConfiguration private constructor(
 
         @set:JvmSynthetic
         public var deviceIdentifierCollectionMode: DeviceIdentifierCollectionMode? = null
+
+        /** Whether recording new ad events starts enabled. Defaults to `true`. */
+        @set:JvmSynthetic
+        public var adTrackingEnabled: Boolean = true
 
         private var useExternalPurchaseCustomLinks: Boolean = false
 
@@ -276,6 +283,14 @@ public class PurchasesConfiguration private constructor(
         ): Builder = apply { this.deviceIdentifierCollectionMode = deviceIdentifierCollectionMode }
 
         /**
+         * Sets whether recording new ad events starts enabled. Defaults to `true`.
+         * Pass the app's decision each time you configure the SDK. To change it after configuration,
+         * use [AdTracker.isEnabled].
+         */
+        public fun adTrackingEnabled(adTrackingEnabled: Boolean): Builder =
+            apply { this.adTrackingEnabled = adTrackingEnabled }
+
+        /**
          * iOS-only, will be ignored for Android. Whether a web purchase button that opens its link
          * in the external browser goes through Apple's external purchase custom link flow:
          * the customer is shown Apple's disclosure notice, and the purchase is reported to Apple.
@@ -317,6 +332,7 @@ public class PurchasesConfiguration private constructor(
             pendingTransactionsForPrepaidPlansEnabled = pendingTransactionsForPrepaidPlansEnabled,
             preferredUILocaleOverride = preferredUILocaleOverride,
             deviceIdentifierCollectionMode = deviceIdentifierCollectionMode,
+            adTrackingEnabled = adTrackingEnabled,
             useExternalPurchaseCustomLinks = useExternalPurchaseCustomLinks,
             enableExternalPurchasesInSimulator = enableExternalPurchasesInSimulator,
         )

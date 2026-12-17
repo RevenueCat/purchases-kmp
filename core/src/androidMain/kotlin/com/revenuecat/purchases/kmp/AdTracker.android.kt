@@ -19,6 +19,12 @@ import com.revenuecat.purchases.kmp.models.AdRewardPromptShownData
 public actual class AdTracker internal constructor(
     private val androidAdTracker: AndroidAdTracker
 ) {
+    public actual var isEnabled: Boolean
+        get() = androidAdTracker.isEnabled
+        set(value) {
+            androidAdTracker.isEnabled = value
+        }
+
     public actual fun trackAdDisplayed(data: AdDisplayedData) {
         androidAdTracker.trackAdDisplayed(data.toAndroid())
     }

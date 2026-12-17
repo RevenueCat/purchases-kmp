@@ -394,8 +394,10 @@ private class PurchasesCommonAPI {
             pendingTransactionsForPrepaidPlansEnabled = true
             preferredUILocaleOverride = "de_DE"
             deviceIdentifierCollectionMode = DeviceIdentifierCollectionMode.AUTOMATIC
+            adTrackingEnabled = false
         }
         val deviceIdentifierCollectionMode: DeviceIdentifierCollectionMode? = config.deviceIdentifierCollectionMode
+        val adTrackingEnabled: Boolean = config.adTrackingEnabled
         val useExternalPurchaseCustomLinks: Boolean = config.useExternalPurchaseCustomLinks
         val enableExternalPurchasesInSimulator: Boolean = config.enableExternalPurchasesInSimulator
         val config3: PurchasesConfiguration = PurchasesConfiguration.Builder(apiKey = "")
@@ -404,6 +406,7 @@ private class PurchasesCommonAPI {
             .deviceIdentifierCollectionMode(DeviceIdentifierCollectionMode.FUNCTIONAL)
             .deviceIdentifierCollectionMode(DeviceIdentifierCollectionMode.MANUAL_ONLY)
             .deviceIdentifierCollectionMode(null)
+            .adTrackingEnabled(false)
             .build()
 
         val config2: PurchasesConfiguration = PurchasesConfiguration(apiKey = "") {
