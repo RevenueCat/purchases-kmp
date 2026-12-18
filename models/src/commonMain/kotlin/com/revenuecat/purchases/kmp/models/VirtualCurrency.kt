@@ -7,6 +7,8 @@ package com.revenuecat.purchases.kmp.models
 public class VirtualCurrency(
     /**
      * The virtual currency's balance.
+     * The maximum supported balance is 2,000,000,000 (two billion).
+     * Negative balances are not supported.
      */
     public val balance: Int,
 
