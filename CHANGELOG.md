@@ -1,3 +1,37 @@
+## 4.6.0
+## RevenueCat SDK
+### ✨ New Features
+* feat(kmp): expose ad tracking controls ([`0e121cf`](https://github.com/RevenueCat/purchases-kmp/commit/0e121cf96f7aaa034c49d7b1868b4b30e2c14d56)) via Pol Miro (@polmiro) ([RevenueCat/purchases#251](https://github.com/RevenueCat/purchases/pull/251))
+### 📦 Dependency Updates
+* \[RENOVATE\] Update dependency revenuecat to v8.1.0 ([`e21e6c7`](https://github.com/RevenueCat/purchases-kmp/commit/e21e6c7b6cb2f47d9af5398607fc4c9cbfc4a106)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#490](https://github.com/RevenueCat/purchases/pull/490))
+* \[RENOVATE\] Update dependency fastlane-plugin-revenuecat_internal to v0.11.0 ([`d867d99`](https://github.com/RevenueCat/purchases-kmp/commit/d867d998659518df79b9c2113a6d426bf02edbde)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#479](https://github.com/RevenueCat/purchases/pull/479))
+* \[RENOVATE\] Update dependency kmp/upstream/purchases-ios to v5.114.0 (kmp) ([`ba5fe84`](https://github.com/RevenueCat/purchases-kmp/commit/ba5fe848d20cb345239e685883dbc882fd7c5164)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#463](https://github.com/RevenueCat/purchases/pull/463))
+* \[RENOVATE\] Update purchases-android to v11.10.1 (kmp) ([`be00976`](https://github.com/RevenueCat/purchases-kmp/commit/be00976d17ffdb9fc5dcd670d5eee718914f9be1)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#464](https://github.com/RevenueCat/purchases/pull/464))
+* \[RENOVATE\] Update dependency revenuecat to v7 ([`f54ba48`](https://github.com/RevenueCat/purchases-kmp/commit/f54ba4898b13b2f50276e5dc29556abf892d9a3f)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#353](https://github.com/RevenueCat/purchases/pull/353))
+* \[RENOVATE\] Update dependency revenuecat to v6.8.0 ([`7356afd`](https://github.com/RevenueCat/purchases-kmp/commit/7356afd6ddd1c96c759f3d97f5c05c0602d150f4)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#319](https://github.com/RevenueCat/purchases/pull/319))
+* \[RENOVATE\] Update dependency fastlane-plugin-revenuecat_internal to v0.9.1 ([`af5fda0`](https://github.com/RevenueCat/purchases-kmp/commit/af5fda0e134ab4ab56759056f969d611f548faa5)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#290](https://github.com/RevenueCat/purchases/pull/290))
+* \[RENOVATE\] Update dependency fastlane to v2.243.0 (kmp) ([`c4c3246`](https://github.com/RevenueCat/purchases-kmp/commit/c4c324613357dc39fd0a5ed5fe2faa52a9688012)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#198](https://github.com/RevenueCat/purchases/pull/198))
+
+### 🔄 Other Changes
+* ci: comment the release on the PRs it includes ([`14aefcb`](https://github.com/RevenueCat/purchases-kmp/commit/14aefcb5bbc2e1d2959dcfd7efee76a1c2545549)) via Álvaro Brey (@AlvaroBrey) ([RevenueCat/purchases#436](https://github.com/RevenueCat/purchases/pull/436))
+* docs: document vc balance constaints in docstrings ([`596b2b8`](https://github.com/RevenueCat/purchases-kmp/commit/596b2b872e120044c56e41663e8d375db0ca04e1)) via Will Taylor (@fire-at-will) ([RevenueCat/purchases#432](https://github.com/RevenueCat/purchases/pull/432))
+* ci: bump the CircleCI orb to 8.0.0 ([`b23c6c5`](https://github.com/RevenueCat/purchases-kmp/commit/b23c6c5b59023bfa0ad55eb56dca2bc03a726ab0)) via Álvaro Brey (@AlvaroBrey) ([RevenueCat/purchases#422](https://github.com/RevenueCat/purchases/pull/422))
+* ci: remove the internal repo mirror workflows ([`a8eb110`](https://github.com/RevenueCat/purchases-kmp/commit/a8eb11011b4d6bf26e672758163b58fbc59844a9)) via Álvaro Brey (@AlvaroBrey) ([RevenueCat/purchases#415](https://github.com/RevenueCat/purchases/pull/415))
+* ci: read the shared Danger rules from this repository ([`bc1f867`](https://github.com/RevenueCat/purchases-kmp/commit/bc1f867354fbf3d8061768e3ae4bb400966e0e64)) via Álvaro Brey (@AlvaroBrey) ([RevenueCat/purchases#389](https://github.com/RevenueCat/purchases/pull/389))
+* chore: add gem checksums to every SDK Gemfile.lock ([`68a4cea`](https://github.com/RevenueCat/purchases-kmp/commit/68a4cea871edd07dfd40ba682f6be21eebdd2eb8)) via Álvaro Brey (@AlvaroBrey) ([RevenueCat/purchases#355](https://github.com/RevenueCat/purchases/pull/355))
+* ci: bump the external PR notifications workflow ([`263e3c2`](https://github.com/RevenueCat/purchases-kmp/commit/263e3c2cf0048153f2664020ce33f2a2c73c8455)) via Álvaro Brey (@AlvaroBrey) ([RevenueCat/purchases#341](https://github.com/RevenueCat/purchases/pull/341))
+* chore(deps): update Fastlane and remove rb-readline workaround ([`baa3226`](https://github.com/RevenueCat/purchases-kmp/commit/baa322696446768ffc974f9ba77812d5fad13d98)) via Rick (@rickvdl) ([RevenueCat/purchases#278](https://github.com/RevenueCat/purchases/pull/278))
+* chore(ci): upgrade Ruby to 3.4.13 ([`8654007`](https://github.com/RevenueCat/purchases-kmp/commit/865400789dba7b28cd57b46c8a9f590431dae90f)) via Rick (@rickvdl) ([RevenueCat/purchases#257](https://github.com/RevenueCat/purchases/pull/257))
+* ci: publish Maven snapshots and releases with separate contexts ([`a005145`](https://github.com/RevenueCat/purchases-kmp/commit/a005145b707933f4a4f29e1e9e651a8f932ee63c)) via Álvaro Brey (@AlvaroBrey) ([RevenueCat/purchases#255](https://github.com/RevenueCat/purchases/pull/255))
+* kmp - Builds with Java 21 ([`0e6269c`](https://github.com/RevenueCat/purchases-kmp/commit/0e6269c4ab8caad097c25d42e66cfe83f2cde73c)) via JayShortway (@JayShortway) ([RevenueCat/purchases#277](https://github.com/RevenueCat/purchases/pull/277))
+* ci: replace deprecated pipeline.trigger_source with pipeline.trigger.type ([`7e8db5d`](https://github.com/RevenueCat/purchases-kmp/commit/7e8db5d3537ae24b342e8db84c3e048f42793088)) via Toni Rico (@tonidero) ([RevenueCat/purchases#221](https://github.com/RevenueCat/purchases/pull/221))
+* docs: clarify where to make SDK changes ([`8ee0ff6`](https://github.com/RevenueCat/purchases-kmp/commit/8ee0ff6926c8d1953f4ccd90b796f94c2b17b993)) via Antonio Pallares (@ajpallares) ([RevenueCat/purchases#182](https://github.com/RevenueCat/purchases/pull/182))
+* \[RENOVATE\] Update dependency fastlane-plugin-revenuecat_internal to v0.8.0 (kmp) via RevenueCat Git Bot
+* ci: run Renovate on every SDK folder via Álvaro Brey
+* ci: declare fastlane plugins in each SDK's Gemfile via Álvaro Brey
+* Prepare next version: 4.6.0-SNAPSHOT via RevenueCat Git Bot
+* \[AUTOMATIC\] Release kmp/4.5.0 via RevenueCat Git Bot
+
 ## 4.5.0
 ## RevenueCat SDK
 ### ✨ New Features
