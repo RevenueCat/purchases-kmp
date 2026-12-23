@@ -8,4 +8,4 @@ gem 'cocoapods'
 # https://bundler.io/v2.5/man/gemfile.5.html#FORCE_RUBY_PLATFORM
 gem 'ffi', force_ruby_platform: true
 
-gem "fastlane-plugin-revenuecat_internal", git: "https://github.com/RevenueCat/fastlane-plugin-revenuecat_internal", tag: "v0.11.0"
+gem "fastlane-plugin-revenuecat_internal", git: "https://github.com/RevenueCat/fastlane-plugin-revenuecat_internal", tag: "v0.11.1"
