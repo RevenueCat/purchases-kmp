@@ -70,6 +70,11 @@ abstract class SwiftBuildTask @Inject constructor(
     @get:PathSensitive(PathSensitivity.NAME_ONLY)
     abstract val packageSwiftFile: RegularFileProperty
 
+    /** The Package.resolved file. SwiftPM writes none for packages without remote dependencies. */
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract val packageResolvedFile: ConfigurableFileCollection
+
     /** The Swift target's source directory (for tracking incremental builds) */
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -136,6 +141,7 @@ abstract class SwiftBuildTask @Inject constructor(
                     "--configuration", configValue,
                     "--triple", tripleValue,
                     "--scratch-path", scratchPath.absolutePath,
+                    "--force-resolved-versions",
                     "-Xswiftc", "-sdk",
                     "-Xswiftc", sdkPath,
                     "-Xcc", "-isysroot",

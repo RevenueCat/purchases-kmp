@@ -27,10 +27,11 @@ val googleMobileAdsFrameworksDir = googleMobileAdsScratchDir.resolve(
 val resolveGoogleMobileAds by tasks.registering {
     val vendorDir = googleMobileAdsVendorDir
     val scratchDir = googleMobileAdsScratchDir
-    val markerFile = googleMobileAdsFrameworksDir.resolve("Info.plist")
+    inputs.files(vendorDir.resolve("Package.swift"), vendorDir.resolve("Package.resolved"))
     outputs.dir(googleMobileAdsFrameworksDir)
     doLast {
-        if (markerFile.exists()) return@doLast
+        // SwiftPM reuses modules precompiled from the previous framework version and then fails.
+        scratchDir.deleteRecursively()
 
         // Plain ProcessBuilder (not providers.exec/project.exec) to avoid config-cache
         // "script object reference" serialization failures from this ad-hoc task.
@@ -52,6 +53,7 @@ val resolveGoogleMobileAds by tasks.registering {
             "--configuration", "debug",
             "--triple", "arm64-apple-ios-simulator",
             "--scratch-path", scratchDir.absolutePath,
+            "--force-resolved-versions",
             "-Xswiftc", "-sdk", "-Xswiftc", sdkPath,
             "-Xcc", "-isysroot", "-Xcc", sdkPath,
             // Avoids trying to use the iOS SDK to parse Package.swift when building from Xcode.
@@ -211,7 +213,7 @@ buildkonfig {
 
 tasks.withType<CInteropProcess>().configureEach {
     if (name.contains("GoogleMobileAds")) {
-        dependsOn(resolveGoogleMobileAds)
+        inputs.files(resolveGoogleMobileAds)
     }
 }
 

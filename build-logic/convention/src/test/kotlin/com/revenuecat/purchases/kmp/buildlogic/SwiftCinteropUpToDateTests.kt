@@ -119,6 +119,23 @@ class SwiftCinteropUpToDateTests {
         assertEquals(TaskOutcome.SUCCESS, result.task(pkg.cinteropTaskName)?.outcome)
     }
 
+    @Test
+    fun `compileSwift re-runs when only Package resolved changes`() = revenueCatLibraryPluginTest {
+        // Arrange
+        val pkg = addSwiftPackage(kotlinSourceSet = "iosMain", relativePath = "swift-package") {
+            writeTestClass(relativePath = "TestClass.swift")
+        }
+        runBuild(pkg.compileSwiftTaskName)
+
+        // Act
+        projectDir.resolve("swift-package/Package.resolved")
+            .writeText("""{ "pins" : [], "version" : 2 }""")
+        val result = runBuild(pkg.compileSwiftTaskName)
+
+        // Assert
+        assertEquals(TaskOutcome.SUCCESS, result.task(pkg.compileSwiftTaskName)?.outcome)
+    }
+
     private fun SwiftPackageBuilder.writeTestClass(relativePath: String) =
         writeSourceFile(
             relativePath = relativePath,

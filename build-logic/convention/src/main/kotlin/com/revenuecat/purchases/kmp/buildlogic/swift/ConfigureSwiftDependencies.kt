@@ -264,6 +264,7 @@ private fun Project.registerSwiftBuildTask(
         configuration.set(getSwiftConfiguration())
         packageDir.set(dependency.packageDir)
         packageSwiftFile.set(dependency.packageDir.resolve("Package.swift"))
+        packageResolvedFile.from(dependency.packageDir.resolve("Package.resolved"))
         this.targetSourceDir.set(targetSourceDir)
         outputDir.set(layout.buildDirectory.dir("swift-packages/${dependency.target}/${kotlinTarget.konanTarget.name}"))
         // Use a per-target scratch directory to avoid header conflicts: when multiple
