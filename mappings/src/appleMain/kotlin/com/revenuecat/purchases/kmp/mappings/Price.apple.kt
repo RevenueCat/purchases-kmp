@@ -2,6 +2,8 @@ package com.revenuecat.purchases.kmp.mappings
 
 import com.revenuecat.purchases.kmp.models.Price
 import platform.Foundation.NSDecimalNumber
+import platform.Foundation.NSDecimalNumberHandler
+import platform.Foundation.NSRoundingMode
 import com.revenuecat.purchases.kn.core.RCStoreProduct
 import com.revenuecat.purchases.kn.core.RCStoreProductDiscount
 import com.revenuecat.purchases.kn.core.price
@@ -9,7 +11,7 @@ import com.revenuecat.purchases.kn.core.price
 internal fun RCStoreProduct.toPrice(): Price =
     Price(
         formatted = localizedPriceString(),
-        amountMicros = price().decimalNumberByMultiplyingByPowerOf10(6).longLongValue,
+        amountMicros = price().toMicros(),
         currencyCode = currencyCodeOrUsd(),
     )
 
@@ -19,7 +21,7 @@ internal fun RCStoreProduct.currencyCodeOrUsd(): String =
 internal fun RCStoreProductDiscount.toPrice(): Price =
     Price(
         formatted = localizedPriceString(),
-        amountMicros = price().decimalNumberByMultiplyingByPowerOf10(6).longLongValue,
+        amountMicros = price().toMicros(),
         currencyCode = currencyCodeOrUsd(),
     )
 
@@ -37,7 +39,7 @@ internal fun priceOrNull(
 ): Price? = priceOrNull(
     currencyCode = currencyCode,
     formatted = formatted,
-    amountMicros = amountDecimal?.decimalNumberByMultiplyingByPowerOf10(6)?.longLongValue
+    amountMicros = amountDecimal?.toMicros()
 )
 
 /**
@@ -57,3 +59,18 @@ internal fun priceOrNull(
             )
         }
     }
+
+// longLongValue returns garbage for decimals with many digits, such as 119989999.99999997952.
+private fun NSDecimalNumber.toMicros(): Long =
+    decimalNumberByMultiplyingByPowerOf10(6)
+        .decimalNumberByRoundingAccordingToBehavior(wholeNumberRounding)
+        .longLongValue
+
+private val wholeNumberRounding = NSDecimalNumberHandler(
+    roundingMode = NSRoundingMode.NSRoundPlain,
+    scale = 0,
+    raiseOnExactness = false,
+    raiseOnOverflow = false,
+    raiseOnUnderflow = false,
+    raiseOnDivideByZero = false,
+)
