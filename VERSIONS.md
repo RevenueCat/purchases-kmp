@@ -1,5 +1,6 @@
 | Version | iOS version | Android version | Common files version | Play Billing Library version |
 |---------|-------------|-----------------|----------------------|------------------------------|
+| 4.7.0 | [5.115.1](https://github.com/RevenueCat/purchases-ios/releases/tag/5.115.1) | [11.11.1](https://github.com/RevenueCat/purchases-android/releases/tag/11.11.1) | N/A | [9.2.1](https://developer.android.com/google/play/billing/release-notes) |
 | 4.6.0 | [5.114.0](https://github.com/RevenueCat/purchases-ios/releases/tag/5.114.0) | [11.10.1](https://github.com/RevenueCat/purchases-android/releases/tag/11.10.1) | N/A | [9.1.0](https://developer.android.com/google/play/billing/release-notes) |
 | 4.5.0 | [5.109.0](https://github.com/RevenueCat/purchases-ios/releases/tag/5.109.0) | [11.9.0](https://github.com/RevenueCat/purchases-android/releases/tag/11.9.0) | N/A | [9.1.0](https://developer.android.com/google/play/billing/release-notes) |
 | 4.4.0 | [5.107.0](https://github.com/RevenueCat/purchases-ios/releases/tag/5.107.0) | [11.7.0](https://github.com/RevenueCat/purchases-android/releases/tag/11.7.0) | N/A | [9.1.0](https://developer.android.com/google/play/billing/release-notes) |
