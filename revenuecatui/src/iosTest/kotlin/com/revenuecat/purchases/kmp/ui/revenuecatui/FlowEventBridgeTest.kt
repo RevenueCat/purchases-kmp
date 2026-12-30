@@ -28,6 +28,17 @@ internal class FlowEventBridgeTest {
     }
 
     @Test
+    fun `Foundation numbers are readable as interaction indices`() {
+        val native = mapOf<Any?, Any?>(
+            "origin_index" to NSNumber(integer = 0),
+            "destination_index" to NSNumber(integer = 1),
+        )
+        val event = FlowEvent(native.toKotlinValues())
+        assertEquals(0, event.getProperty(FlowEvent.Keys.ORIGIN_INDEX))
+        assertEquals(1, event.getProperty(FlowEvent.Keys.DESTINATION_INDEX))
+    }
+
+    @Test
     fun `typed screen types copy a Foundation array`() {
         val json = """{"screen_type":["paywall","survey"]}"""
         @Suppress("CAST_NEVER_SUCCEEDS")

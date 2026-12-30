@@ -56,13 +56,18 @@ private class PaywallListenerAPI {
                 super.onFlowEvent(event)
                 val rawProperties: Map<String, Any> = event.rawProperties
                 val eventType: String? = event.getProperty(FlowEvent.Keys.EVENT_TYPE)
+                val eventId: String? = event.getProperty(FlowEvent.Keys.EVENT_ID)
                 val screenTypes: List<String>? = event.getProperty(FlowEvent.Keys.SCREEN_TYPE)
+                val componentValue: String? = event.getProperty(FlowEvent.Keys.COMPONENT_VALUE)
+                val destinationIndex: Int? = event.getProperty(FlowEvent.Keys.DESTINATION_INDEX)
                 val started: String = FlowEvent.EventTypes.FLOW_STEP_STARTED
+                val interacted: String = FlowEvent.EventTypes.FLOW_COMPONENT_INTERACTED
             }
 
             override fun onInteraction(event: PaywallInteractionEvent) {
                 super.onInteraction(event)
                 val rawProperties: Map<String, Any> = event.rawProperties
+                val eventId: String? = event.getProperty(PaywallInteractionEvent.Keys.EVENT_ID)
                 val componentType: String? = event.getProperty(PaywallInteractionEvent.Keys.COMPONENT_TYPE)
                 val revision: Int? = event.getProperty(PaywallInteractionEvent.Keys.PAYWALL_REVISION)
                 val timestamp: Long? = event.getProperty(PaywallInteractionEvent.Keys.TIMESTAMP)

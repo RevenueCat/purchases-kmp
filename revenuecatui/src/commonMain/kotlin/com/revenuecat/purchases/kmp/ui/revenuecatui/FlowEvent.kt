@@ -4,7 +4,10 @@ import kotlin.reflect.KClass
 import kotlin.reflect.safeCast
 
 /**
- * A Flow step or paywall lifecycle event, as passed to [PaywallListener.onFlowEvent].
+ * A flow step or paywall lifecycle event, or a control interaction, as passed to [PaywallListener.onFlowEvent].
+ *
+ * A flow is the whole paywall experience, from one step to many. A paywall shown without a flow reports only
+ * [EventTypes.PAYWALL_IMPRESSION], [EventTypes.PAYWALL_CLOSE] and [EventTypes.FLOW_COMPONENT_INTERACTED].
  */
 public class FlowEvent internal constructor(
     /** The event as snake_case keys ([Key.name]) for analytics SDKs; keys that do not apply are absent. */
@@ -41,6 +44,13 @@ public class FlowEvent internal constructor(
     /** Properties that may be present in an event. */
     public object Keys {
         public val EVENT_TYPE: Key<String> = Key("event_type", String::class)
+
+        /**
+         * A UUID string that identifies this event. For one tap, it has the same value as
+         * [PaywallInteractionEvent.Keys.EVENT_ID].
+         */
+        public val EVENT_ID: Key<String> = Key("event_id", String::class)
+
         public val TIMESTAMP: Key<Long> = Key("timestamp", Long::class)
         public val FLOW_ID: Key<String> = Key("flow_id", String::class)
         public val FLOW_NAME: Key<String> = Key("flow_name", String::class)
@@ -64,6 +74,25 @@ public class FlowEvent internal constructor(
         public val SESSION_ID: Key<String> = Key("session_id", String::class)
         public val DISPLAY_MODE: Key<String> = Key("display_mode", String::class)
         public val DARK_MODE: Key<Boolean> = Key("dark_mode", Boolean::class)
+        public val COMPONENT_TYPE: Key<String> = Key("component_type", String::class)
+        public val COMPONENT_VALUE: Key<String> = Key("component_value", String::class)
+        public val COMPONENT_NAME: Key<String> = Key("component_name", String::class)
+        public val COMPONENT_URL: Key<String> = Key("component_url", String::class)
+        public val ORIGIN_INDEX: Key<Int> = Key("origin_index", Int::class)
+        public val DESTINATION_INDEX: Key<Int> = Key("destination_index", Int::class)
+        public val ORIGIN_CONTEXT_NAME: Key<String> = Key("origin_context_name", String::class)
+        public val DESTINATION_CONTEXT_NAME: Key<String> = Key("destination_context_name", String::class)
+        public val DEFAULT_INDEX: Key<Int> = Key("default_index", Int::class)
+        public val ORIGIN_PACKAGE_ID: Key<String> = Key("origin_package_id", String::class)
+        public val DESTINATION_PACKAGE_ID: Key<String> = Key("destination_package_id", String::class)
+        public val DEFAULT_PACKAGE_ID: Key<String> = Key("default_package_id", String::class)
+        public val CURRENT_PACKAGE_ID: Key<String> = Key("current_package_id", String::class)
+        public val RESULTING_PACKAGE_ID: Key<String> = Key("resulting_package_id", String::class)
+        public val ORIGIN_PRODUCT_ID: Key<String> = Key("origin_product_id", String::class)
+        public val DESTINATION_PRODUCT_ID: Key<String> = Key("destination_product_id", String::class)
+        public val DEFAULT_PRODUCT_ID: Key<String> = Key("default_product_id", String::class)
+        public val CURRENT_PRODUCT_ID: Key<String> = Key("current_product_id", String::class)
+        public val RESULTING_PRODUCT_ID: Key<String> = Key("resulting_product_id", String::class)
     }
 
     /** Known values of [Keys.EVENT_TYPE]. */
@@ -71,6 +100,7 @@ public class FlowEvent internal constructor(
         public const val FLOW_STEP_STARTED: String = "flow_step_started"
         public const val FLOW_STEP_COMPLETED: String = "flow_step_completed"
         public const val FLOW_CLOSE: String = "flow_close"
+        public const val FLOW_COMPONENT_INTERACTED: String = "flow_component_interacted"
         public const val PAYWALL_IMPRESSION: String = "paywall_impression"
         public const val PAYWALL_CLOSE: String = "paywall_close"
     }

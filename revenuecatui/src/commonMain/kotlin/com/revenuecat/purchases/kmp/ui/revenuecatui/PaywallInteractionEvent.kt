@@ -39,6 +39,11 @@ public class PaywallInteractionEvent internal constructor(
 
     /** The properties an interaction can carry, for use with [getProperty]. */
     public object Keys {
+        /**
+         * A UUID string that identifies this event. For one tap, it has the same value as [FlowEvent.Keys.EVENT_ID].
+         */
+        public val EVENT_ID: Key<String> = Key("event_id", String::class)
+
         /** Milliseconds since the epoch. */
         public val TIMESTAMP: Key<Long> = Key("timestamp", Long::class)
         public val SESSION_ID: Key<String> = Key("session_id", String::class)

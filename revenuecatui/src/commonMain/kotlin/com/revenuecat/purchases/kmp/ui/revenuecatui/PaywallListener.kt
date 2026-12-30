@@ -74,6 +74,10 @@ public interface PaywallListener {
      */
     public fun onInteraction(event: PaywallInteractionEvent) {}
 
-    /** Called for Flow step events and paywall impressions and closes. */
+    /**
+     * Callback that gets called when the user starts or completes a flow step, closes the flow, or
+     * interacts with a control on any step, or when a paywall step is shown or closed. See
+     * [FlowEvent.Keys] for the available properties.
+     */
     public fun onFlowEvent(event: FlowEvent) {}
 }
